@@ -424,6 +424,10 @@ ${card(['🧩', 'Embed Our Tools', '/embed/', 'Add the frost lookup or any calcu
 <div class="hgt-grid">
 ${BATCH1_TOOLS.map((t) => card(t, 'New')).join('\n')}
 </div>
+<h2>Siding, brick, wallpaper and carpet</h2>
+<div class="hgt-grid">
+${BATCH6_TOOLS.map((t) => card(t, 'New')).join('\n')}
+</div>
 <h2>Roofing, framing, soil and lawn care</h2>
 <div class="hgt-grid">
 ${[...BATCH5_TOOLS, ...BATCH5_VARIANTS].map((t) => card(t, 'New')).join('\n')}
@@ -462,7 +466,7 @@ ${MAIN_TOOLS.map((t) => card(t)).join('\n')}
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: `${BRAND} Tools`, inLanguage: 'en-US', publisher: { '@id': ORG_ID } },
     orgRef,
     { '@type': 'CollectionPage', '@id': `${SITE}/#webpage`, url: `${SITE}/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` },
-      mainEntity: { '@type': 'ItemList', itemListElement: [['Frost Dates by ZIP Code', `${SITE}/frost-dates/`], ['Hardiness Zone by ZIP Code', `${SITE}${ZONE_IDX}`], ...BATCH1_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH1_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...LAWN_TOOLS.map((t) => [t[1], SITE + t[2]]), ...CALC_TOOLS.map((t) => [t[1], SITE + t[2]]), ...MAIN_TOOLS.map((t) => [t[1], t[2]])].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u })) } },
+      mainEntity: { '@type': 'ItemList', itemListElement: [['Frost Dates by ZIP Code', `${SITE}/frost-dates/`], ['Hardiness Zone by ZIP Code', `${SITE}${ZONE_IDX}`], ...BATCH1_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH1_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH6_TOOLS.map((t) => [t[1], SITE + t[2]]), ...LAWN_TOOLS.map((t) => [t[1], SITE + t[2]]), ...CALC_TOOLS.map((t) => [t[1], SITE + t[2]]), ...MAIN_TOOLS.map((t) => [t[1], t[2]])].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u })) } },
   ];
   return page({ path, title, description, body, schema, scripts: ['/assets/frost.js'] });
 }
@@ -1089,7 +1093,7 @@ ${priceInput('pLb', 'Seed per lb', 4)}${priceInput('pStraw', 'Straw per bale', 1
 const ALL_TOOLS = () => [
   ['🌡️', 'Hardiness Zone by ZIP', ZONE_IDX, 'Your USDA 2023 zone and local frost dates.'],
   ['❄️', 'Frost Dates by ZIP', '/frost-dates/', 'Last and first frost from the nearest NOAA station.'],
-  ...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS, ...LAWN_TOOLS, ...CALC_TOOLS,
+  ...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS, ...BATCH6_TOOLS, ...LAWN_TOOLS, ...CALC_TOOLS,
 ];
 // Each tool page links to its siblings so link equity and visitors flow across the cluster.
 const FAMILY = {
@@ -1103,6 +1107,7 @@ const FAMILY = {
   '/roof-pitch-calculator/': 'roof', '/roofing-calculator/': 'roof', '/shingle-calculator/': 'roof', '/deck-joist-span-calculator/': 'stairs', '/floor-joist-span-calculator/': 'roof', '/rafter-span-calculator/': 'roof',
   '/topsoil-calculator/': 'lawn', '/fertilizer-calculator/': 'lawn', '/sand-calculator/': 'ground', '/polymeric-sand-calculator/': 'ground',
   '/deck-calculator/': 'stairs', '/fence-calculator/': 'fence', '/fence-post-concrete-calculator/': 'fence', '/tile-calculator/': 'interior', '/shower-tile-calculator/': 'interior', '/drywall-calculator/': 'interior',
+  '/siding-calculator/': 'roof', '/brick-calculator/': 'masonry', '/wallpaper-calculator/': 'interior', '/carpet-calculator/': 'interior',
 };
 const NEAR = { roof: ['stairs', 'interior'], hvac: ['interior'], fence: ['stairs', 'ground'], interior: ['stairs', 'masonry'], stairs: ['roof', 'fence', 'masonry', 'ground'], ground: ['masonry', 'lawn'], pool: ['lawn', 'ground'], lawn: ['climate', 'ground'], masonry: ['ground', 'stairs'], climate: ['lawn'] };
 const rank = (path) => (t) => { const a = FAMILY[path], b = FAMILY[t[2]]; return a === b ? 0 : (NEAR[a] || []).indexOf(b) >= 0 ? 1 + (NEAR[a] || []).indexOf(b) : 9; };
@@ -1237,6 +1242,10 @@ const EMBEDS = [
   { id: 'floor-joist-span', name: 'Floor joist span calculator', tool: '/floor-joist-span-calculator/', height: 900, card: () => spanCard('floor', true), script: '/assets/span.js' },
   { id: 'rafter-span', name: 'Rafter span calculator', tool: '/rafter-span-calculator/', height: 900, card: () => spanCard('rafter', true), script: '/assets/span.js' },
   { id: 'fertilizer', name: 'Fertilizer calculator', tool: '/fertilizer-calculator/', height: 900, card: () => fertCard(true), script: '/assets/fert.js' },
+  { id: 'siding', name: 'Siding calculator', tool: '/siding-calculator/', height: 1000, card: () => sidingCard(true), script: '/assets/home.js' },
+  { id: 'brick', name: 'Brick calculator', tool: '/brick-calculator/', height: 900, card: () => brickCard(true), script: '/assets/home.js' },
+  { id: 'wallpaper', name: 'Wallpaper calculator', tool: '/wallpaper-calculator/', height: 950, card: () => wallpaperCard(true), script: '/assets/home.js' },
+  { id: 'carpet', name: 'Carpet calculator', tool: '/carpet-calculator/', height: 950, card: () => carpetCard(true), script: '/assets/home.js' },
 ];
 const embedSnippet = (e) => `<iframe src="${SITE}/embed/${e.id}/" title="${e.name}" width="100%" height="${e.height}" style="border:0;max-width:640px" loading="lazy"></iframe>
 <p style="font-size:13px">Free ${e.name.toLowerCase()} by <a href="${SITE}${e.tool}">${BRAND}</a></p>`;
@@ -2831,6 +2840,220 @@ function batch5Pages() {
   return pages;
 }
 
+// ---------- batch 6: siding, brick, wallpaper and carpet ----------
+const B6_UPDATED = '2026-11-30';
+const HARDIE_URL = 'https://www.jameshardie.com/';
+const LP_URL = 'https://lpcorp.com/products/exterior-siding';
+const VSI_URL = 'https://www.vinylsiding.org/';
+const BIA_URL = 'https://www.gobrick.com/read-research/technical-notes';
+const IRC_VENEER_URL = 'https://codes.iccsafe.org/content/IRC2021P2/chapter-7-wall-covering';
+const SIDING = {
+  products: {
+    vinyl: { name: 'Vinyl siding', box: 200 },
+    fiber: { name: 'Fiber cement lap (8¼ in × 12 ft)', exposure: 7, length: 12 },
+    lp: { name: 'Engineered wood lap (8 in × 16 ft)', exposure: 6.84, length: 16 },
+    cedar: { name: 'Cedar bevel (6 in × 12 ft)', exposure: 4.75, length: 12 },
+  },
+  door: { area: 21, trim: 17 }, window: { area: 15, trim: 16 }, garage: { area: 112, trim: 30, width: 16 },
+  cornerLen: 10, trimLen: 12, wrapRoll: 1350,
+};
+const BRICK = {
+  bricks: {
+    modular: { name: 'Modular (7⅝ × 2¼ in)', l: 7.625, h: 2.25, d: 3.625 },
+    standard: { name: 'Standard (8 × 2¼ in)', l: 8, h: 2.25, d: 3.625 },
+    engineer: { name: 'Engineer modular (7⅝ × 2¹³⁄₁₆ in)', l: 7.625, h: 2.8125, d: 3.625 },
+    queen: { name: 'Queen (7⅝ × 2¾ in)', l: 7.625, h: 2.75, d: 3 },
+    king: { name: 'King (9⅝ × 2⅝ in)', l: 9.625, h: 2.625, d: 3 },
+    utility: { name: 'Utility (11⅝ × 3⅝ in)', l: 11.625, h: 3.625, d: 3.625 },
+  },
+  perBag: 35, mortarWaste: 0.5, mcYield: 3, sandCuftPerBag: 3, sandLbCuft: 100, tieArea: 2.67,
+};
+const WALLPAPER = {
+  rolls: {
+    double: { name: 'US double roll (20.5 in × 33 ft)', w: 20.5, l: 33 },
+    single: { name: 'US single roll (20.5 in × 16.5 ft)', w: 20.5, l: 16.5 },
+    wide: { name: 'Wide roll (27 in × 27 ft)', w: 27, l: 27 },
+    uk: { name: 'UK/EU roll (53 cm × 10.05 m)', w: 20.87, l: 32.97 },
+    peel: { name: 'Peel-and-stick (20.5 in × 18 ft)', w: 20.5, l: 18 },
+    custom: { name: 'Other size…', w: 0, l: 0 },
+  },
+  trim: 4, doorDeduct: 2.5, windowDeduct: 1.5, pasteCover: 220,
+};
+const CARPET = { trim: 6, stepDepth: 22, padWaste: 0.05, tackLen: 4, firstRooms: [[12, 14]] };
+const BATCH6_TOOLS = [
+  ['🏡', 'Siding Calculator', '/siding-calculator/', 'Squares, boxes or boards of vinyl, fiber cement, engineered wood or cedar siding, with corners, trim and wrap.'],
+  ['🧱', 'Brick Calculator', '/brick-calculator/', 'Bricks per square foot by size and joint, mortar bags or cement and sand, and veneer ties.'],
+  ['🖼️', 'Wallpaper Calculator', '/wallpaper-calculator/', 'Rolls of wallpaper by the strip method, with pattern repeat, half-drop match and openings.'],
+  ['🧶', 'Carpet Calculator', '/carpet-calculator/', 'Square yards off a 12, 13.5 or 15 ft roll with seams, pad, tack strip, stairs and cost.'],
+];
+
+const sidingRow = (L, W, H, p, waste = 0.1) => {
+  const net = 2 * (L + W) * H + W * 8 - 2 * SIDING.door.area - 10 * SIDING.window.area - SIDING.garage.area;
+  const order = net * (1 + waste);
+  return { net, order, qty: p.box ? Math.ceil(order / p.box) : Math.ceil(order / (p.exposure / 12 * p.length)) };
+};
+const brickPer = (b, j = 0.375) => 144 / ((b.l + j) * (b.h + j));
+const wallpaperRolls = (perim, H, roll, rep = 0, doors = 1, wins = 1) => {
+  const raw = H * 12 + WALLPAPER.trim, strip = rep ? Math.ceil(raw / rep) * rep : raw;
+  const strips = Math.ceil((perim - doors * WALLPAPER.doorDeduct - wins * WALLPAPER.windowDeduct) * 12 / roll.w - 1e-9);
+  return Math.ceil(strips / Math.floor(roll.l * 12 / strip) - 1e-9);
+};
+const carpetSqyd = (a, b, rw = 12) => {
+  const t = CARPET.trim / 12, o1 = Math.ceil(b / rw - 1e-9) * (a + t), o2 = Math.ceil(a / rw - 1e-9) * (b + t);
+  return Math.min(o1, o2) * rw / 9;
+};
+
+const sidingCard = (embed = false) => calcShell('data-hgt-home="siding"', SIDING, `<div class="hgt-calc__grid">
+${field('Siding type', selectIn('product', Object.entries(SIDING.products).map(([k, v]) => [k, v.name]), 'vinyl'))}
+${field('House length (ft)', numIn('len', 50, '0.5'))}${field('House width (ft)', numIn('wid', 30, '0.5'))}${field('Wall height to eaves (ft)', numIn('wallh', 9, '0.5'))}
+${field('Gable ends', numIn('gables', 2, '1'))}${field('Gable width (ft)', numIn('gw', 30, '0.5'))}${field('Gable height (ft)', numIn('gr', 8, '0.5'))}
+${field('Doors', numIn('doors', 2, '1'))}${field('Windows', numIn('windows', 10, '1'))}${field('Garage doors (16 ft)', numIn('garage', 1, '1'))}
+${field('Outside corners', numIn('corners', 4, '1'))}
+${field('Waste', selectIn('waste', [[5, '5% (simple box)'], [10, '10% (typical)'], [15, '15% (many corners, gables)']], 10))}
+${field('Price per square (100 sq ft)', `<span class="hgt-calc__money">${numIn('price', 300, '1')}</span>`)}
+</div>`, embed);
+const brickCard = (embed = false) => calcShell('data-hgt-home="brick"', BRICK, `<div class="hgt-calc__grid">
+${field('Wall length (ft)', numIn('len', 20, '0.5'))}${field('Wall height (ft)', numIn('height', 8, '0.5'))}${field('Doors and windows to subtract (sq ft)', numIn('open', 0, '1'))}
+${field('Brick size', selectIn('brick', Object.entries(BRICK.bricks).map(([k, v]) => [k, v.name]), 'modular'))}
+${field('Mortar joint', selectIn('joint', [[0.375, '⅜ in (standard)'], [0.5, '½ in']], 0.375))}
+${field('Extra for breakage and cuts', selectIn('waste', [[5, '5%'], [10, '10%'], [15, '15%']], 5))}
+${field('Bricks per 80 lb bag of mortar mix', numIn('perbag', BRICK.perBag, '1'))}
+${field('Price per brick', `<span class="hgt-calc__money">${numIn('price', 0.75, '0.01')}</span>`)}
+</div>`, embed);
+const wallpaperCard = (embed = false) => calcShell('data-hgt-home="wallpaper"', WALLPAPER, `<div class="hgt-calc__grid">
+${field('Room length (ft)', numIn('len', 12, '0.25'))}${field('Room width (ft)', numIn('wid', 12, '0.25'))}
+${field('Or total wall width (ft), for one accent wall', numIn('perim', '', '0.25', ' placeholder="optional"'))}
+${field('Wall height (ft)', numIn('wallh', 8, '0.25'))}
+${field('Doors', numIn('doors', 1, '1'))}${field('Windows', numIn('windows', 1, '1'))}
+${field('Roll size', selectIn('roll', Object.entries(WALLPAPER.rolls).map(([k, v]) => [k, v.name]), 'double'))}
+<label class="hgt-calc__field" data-custom hidden><span>Roll width (in)</span>${numIn('cw', 20.5, '0.1')}</label>
+<label class="hgt-calc__field" data-custom hidden><span>Roll length (ft)</span>${numIn('cl', 33, '0.1')}</label>
+${field('Pattern repeat (in, 0 for none)', numIn('repeat', 0, '0.25'))}
+${field('Pattern match', selectIn('match', [['straight', 'Straight or random match'], ['drop', 'Half-drop match']], 'straight'))}
+${field('Price per roll', `<span class="hgt-calc__money">${numIn('price', 60, '0.01')}</span>`)}
+<label class="hgt-calc__check"><input type="checkbox" name="spare" checked> Add 1 spare roll</label>
+<label class="hgt-calc__check"><input type="checkbox" name="paste"> Unpasted paper (add adhesive)</label>
+</div>`, embed);
+const carpetCard = (embed = false) => calcShell('data-hgt-home="carpet"', CARPET, `<fieldset class="hgt-calc__set"><legend>Rooms</legend><div data-rows></div>
+<button type="button" class="hgt-btn hgt-btn--ghost hgt-calc__add" data-add>+ Add a room</button></fieldset>
+<div class="hgt-calc__grid">
+${field('Roll width', selectIn('rollw', [[12, '12 ft (most common)'], [13.5, '13 ft 6 in'], [15, '15 ft']], 12))}
+${field('Doorways (transitions)', numIn('doors', 1, '1'))}
+${field('Stair steps', numIn('steps', 0, '1'))}${field('Stair width (ft)', numIn('stepw', 3, '0.25'))}
+</div>
+${priceGrid('Prices per sq ft (edit to match your quote)', [['pCarpet', 'Carpet', 3], ['pPad', 'Pad', 0.6], ['pInstall', 'Installation', 1.25]])}`, embed);
+
+function batch6Pages() {
+  const pages = [];
+  const u = B6_UPDATED;
+  const P = SIDING.products;
+  const ex = sidingRow(50, 30, 9, P.vinyl);
+  pages.push(toolPage({
+    path: '/siding-calculator/', name: 'Siding Calculator', script: '/assets/home.js', embedId: 'siding', updated: u,
+    title: 'Siding Calculator: Squares, Boxes & Boards for Your House',
+    description: 'Free siding calculator: squares and boxes of vinyl, or boards of fiber cement, engineered wood or cedar lap siding, plus corners, starter, J-channel, house wrap and cost.',
+    h1: 'Siding Calculator', lede: 'How much siding to buy for a whole house: walls and gable ends minus doors, windows and garage doors, in squares, boxes or lap boards, with corner posts, starter strip, trim and house wrap.',
+    answer: `<strong>Siding area = perimeter × wall height + gable triangles − openings, plus 10% waste.</strong> Siding is sold by the <strong>square (100 sq ft)</strong>. A 50 × 30 ft one-story house with 9 ft walls, two gables, 2 doors, 10 windows and a garage door has about ${fmtInt(ex.net)} sq ft of wall, so order about <strong>${(ex.order / 100).toFixed(1)} squares</strong>: ${ex.qty} boxes of vinyl, or ${sidingRow(50, 30, 9, P.fiber).qty} fiber cement planks (each 8¼ in plank covers 7 sq ft).`,
+    card: sidingCard(),
+    sections: `<h2>Siding for common house sizes</h2><p class="hgt-read">One story with two 8 ft gables, 2 doors, 10 windows and a double garage door, plus 10% waste.</p>${table(['House', 'Wall height', 'Squares', 'Vinyl boxes (2 sq)', 'Fiber cement planks', 'Engineered wood boards'], [[40, 25, 8], [50, 30, 9], [60, 30, 9], [60, 40, 9], [50, 30, 18]].map(([L, W, H]) => { const r = sidingRow(L, W, H, P.vinyl); return [`${L} × ${W} ft`, `${H} ft`, (r.order / 100).toFixed(1), String(r.qty), fmtInt(sidingRow(L, W, H, P.fiber).qty), fmtInt(sidingRow(L, W, H, P.lp).qty)]; }))}
+<h2>Coverage by siding type</h2>${table(['Siding', 'Sold as', 'Exposure', 'Covers'], [['Vinyl (double 4 or 5 in)', 'Boxes, usually 2 squares', 'Set by the panel', '200 sq ft per box'], ['Fiber cement lap 8¼ in', '12 ft planks', '7 in', '7.0 sq ft per plank'], ['Engineered wood lap 8 in', '16 ft boards', 'About 6⅞ in', '9.1 sq ft per board'], ['Cedar bevel 6 in', '12 ft boards (random lengths)', 'About 4¾ in', '4.75 sq ft per 12 ft']])}
+<section class="hgt-read"><h2>How to measure a house for siding</h2><ol>
+<li><strong>Walls:</strong> measure the length of every wall at the base and the height from the foundation to the soffit. For a plain rectangle, perimeter × height is enough.</li>
+<li><strong>Gables:</strong> each triangle is width × height ÷ 2. Measure the height from the top of the wall to the peak.</li>
+<li><strong>Openings:</strong> subtract doors (about 21 sq ft), windows (about 15 sq ft) and garage doors (about 112 sq ft for a 16 × 7 ft door). Small windows aren't worth subtracting; the offcuts are waste anyway.</li>
+<li><strong>Waste:</strong> add 10% for a typical house, 15% for many corners, dormers or steep gables.</li>
+<li><strong>Accessories:</strong> outside corner posts (one per corner per 10 ft of height), starter strip along the bottom, and J-channel or trim around every opening and up each gable rake.</li>
+</ol><p>Painting instead of re-siding? Use the <a href="/exterior-paint-calculator/">exterior paint calculator</a>, which uses the same wall measurements.</p></section>`,
+    faqs: [
+      ['How do I calculate how much siding I need?', 'Multiply the perimeter of the house by the wall height, add each gable (width × height ÷ 2), subtract doors, windows and garage doors, and add 10% for waste. Divide by 100 to get squares, the unit siding is priced in.'],
+      ['How many squares of siding do I need for a 2,000 sq ft house?', 'Living area is not wall area, but a typical 2,000 sq ft two-story house has about 2,400–3,000 sq ft of exterior wall after openings, so roughly 26–33 squares with waste. A 2,000 sq ft ranch has less wall: about 16–20 squares.'],
+      ['How much is a square of siding?', 'A square is 100 sq ft of wall coverage. Material prices vary by product: vinyl is usually the cheapest per square, fiber cement and engineered wood cost more, and cedar the most. Installation often costs as much as the material or more; enter your quote in the calculator.'],
+      ['How many pieces of siding are in a box?', 'Most vinyl siding boxes cover 2 squares (200 sq ft), but the panel count depends on the profile: for example, about 25 panels of 12 ft double 4 in or 20 of double 5 in lap. Check the label on the brand you buy.'],
+      ['How many fiber cement planks do I need?', 'An 8¼ in plank laid at 7 in exposure covers 7 sq ft per 12 ft board. Divide the wall area (with waste) by 7. A 1,000 sq ft wall area needs about 158 planks with 10% waste.'],
+      ['Do I need house wrap under siding?', 'Most codes require a water-resistive barrier behind siding (IRC R703.2), and manufacturers require it for their warranty. A 9 × 150 ft roll covers 1,350 sq ft; allow about 10% for overlaps.'],
+    ],
+    sources: `Wall and gable areas are standard geometry. Exposure and lengths follow published product data for 8¼ in fiber cement lap (<a href="${HARDIE_URL}" rel="nofollow">James Hardie</a>) and 8 in engineered wood lap (<a href="${LP_URL}" rel="nofollow">LP SmartSide</a>); vinyl box coverage reflects typical 2-square cartons (see the <a href="${VSI_URL}" rel="nofollow">Vinyl Siding Institute</a> installation manual for accessories). Opening sizes are typical: door 3 × 7 ft, window 3 × 5 ft, garage door 16 × 7 ft. Always check your product's installation guide.`,
+  }));
+
+  const B = BRICK.bricks;
+  pages.push(toolPage({
+    path: '/brick-calculator/', name: 'Brick Calculator', script: '/assets/home.js', embedId: 'brick', updated: u,
+    title: 'Brick Calculator: How Many Bricks, Mortar Bags & Ties',
+    description: 'Free brick calculator: how many bricks you need by size and joint (modular, queen, king, utility), mortar mix bags or masonry cement and sand, and brick veneer ties.',
+    h1: 'Brick Calculator', lede: 'How many bricks a wall, veneer or planter needs for any brick size and mortar joint, with mortar (premixed bags or cement and sand), veneer ties and cost.',
+    answer: `<strong>Bricks = wall area (sq ft) × bricks per sq ft, plus 5–10%.</strong> Standard <strong>modular bricks with ⅜ in joints need ${brickPer(B.modular).toFixed(2)} per sq ft</strong> (675 per 100 sq ft). Queen size needs ${brickPer(B.queen).toFixed(2)}, king size ${brickPer(B.king).toFixed(2)} and utility ${brickPer(B.utility).toFixed(2)} per sq ft. A 20 × 8 ft wall (160 sq ft) takes about ${fmtInt(Math.ceil(160 * brickPer(B.modular) * 1.05))} modular bricks with 5% extra.`,
+    card: brickCard(),
+    sections: `<h2>Bricks per square foot by size</h2>${table(['Brick (actual size)', '⅜ in joint', '½ in joint', 'Per 100 sq ft (⅜ in)', 'Per m² (⅜ in)'], Object.values(B).map((b) => [b.name, brickPer(b).toFixed(2), brickPer(b, 0.5).toFixed(2), fmtInt(Math.round(brickPer(b) * 100)), (brickPer(b) * 10.764).toFixed(1)]))}
+<h2>Bricks for common walls</h2>${table(['Wall', 'Area', 'Modular bricks (+5%)', 'Queen (+5%)', '80 lb mortar bags'], [[10, 3], [20, 4], [20, 8], [30, 8], [40, 9]].map(([l, h]) => { const n = Math.ceil(l * h * brickPer(B.modular) * 1.05); return [`${l} × ${h} ft`, `${l * h} sq ft`, fmtInt(n), fmtInt(Math.ceil(l * h * brickPer(B.queen) * 1.05)), String(Math.ceil(n / BRICK.perBag))]; }))}
+<section class="hgt-read"><h2>How to estimate brick for a project</h2><ol>
+<li><strong>Measure</strong> each wall face: length × height in feet. For a planter or column, add the faces you'll see.</li>
+<li><strong>Subtract</strong> doors and windows (a 3 × 7 ft door is 21 sq ft).</li>
+<li><strong>Multiply</strong> by bricks per sq ft for your size and joint (table above), or divide the area by the face of one brick plus one joint.</li>
+<li><strong>Add 5%</strong> for a plain wall, 10% for lots of cuts, corners or a pattern like herringbone. Buy from one production run so the color matches.</li>
+<li><strong>Mortar:</strong> premixed 80 lb bags lay roughly 30–40 bricks depending on joint size and waste; read the yield on your bag.</li>
+</ol><p>Building with concrete block instead? See the <a href="/concrete-block-calculator/">concrete block calculator</a>. Brick veneer needs a footing or ledge that is part of the house's structure; for garden walls, plan a proper footing (see the <a href="/concrete-calculator/">concrete calculator</a>).</p></section>`,
+    faqs: [
+      ['How many bricks are in a square foot?', `About ${brickPer(B.modular).toFixed(2)} standard modular bricks (7⅝ × 2¼ in face) with ⅜ in mortar joints, which is why masons use 675 bricks per 100 sq ft. Queen bricks need about ${brickPer(B.queen).toFixed(1)} and king bricks about ${brickPer(B.king).toFixed(1)} per sq ft.`],
+      ['How many bricks do I need for a 10 × 10 wall?', `A 10 × 10 ft wall is 100 sq ft: about 675 modular bricks, or about ${Math.ceil(675 * 1.05)} with 5% extra.`],
+      ['How many bricks are in a pallet?', 'It depends on the plant and the brick size, but pallets of modular face brick commonly hold about 500–535 bricks, and cubes of common brick can hold more. Ask your supplier, and order whole pallets where you can.'],
+      ['How much mortar do I need for 1,000 bricks?', 'Using bag labels, roughly 25–35 bags of 80 lb mortar mix per 1,000 modular bricks. Site-mixed, the mortar volume is about 9 cu ft in the joints plus waste, roughly 4–5 bags of masonry cement mixed 1 : 3 with mason sand.'],
+      ['How many brick ties do I need?', 'For brick veneer on a wood-frame house, the IRC allows one corrugated tie per 2.67 sq ft of wall at most, spaced no more than 32 in horizontally and 24 in vertically (R703.8.4). A 400 sq ft wall needs at least 150 ties.'],
+      ['How many bricks per square metre?', `About ${(brickPer(B.modular) * 10.764).toFixed(0)} US modular bricks per m², or about 60 per m² for UK-standard 215 × 65 mm bricks with 10 mm joints.`],
+    ],
+    sources: `Brick sizes follow ASTM C216 and the <a href="${BIA_URL}" rel="nofollow">Brick Industry Association</a> Technical Notes (Note 10 for estimating). Bricks per sq ft = 144 ÷ ((length + joint) × (height + joint)). Mortar volume is the joint geometry plus 50% for droppings and furrowed bed joints; masonry cement mixed 1 : 3 with damp sand yields about 3 cu ft per bag. Veneer tie spacing is from <a href="${IRC_VENEER_URL}" rel="nofollow">IRC R703.8.4</a>. Structural and retaining walls need local engineering.`,
+  }));
+
+  const R = WALLPAPER.rolls;
+  pages.push(toolPage({
+    path: '/wallpaper-calculator/', name: 'Wallpaper Calculator', script: '/assets/home.js', embedId: 'wallpaper', updated: u,
+    title: 'Wallpaper Calculator: How Many Rolls Do I Need?',
+    description: 'Free wallpaper calculator: how many rolls you need by the strip method, with pattern repeat and half-drop match, doors and windows, US, UK and peel-and-stick roll sizes.',
+    h1: 'Wallpaper Calculator', lede: 'How many rolls of wallpaper a room or accent wall needs, counted the way paperhangers do it: strips per wall, strips per roll and the pattern repeat, so you don\'t run short halfway.',
+    answer: `<strong>Rolls = strips needed ÷ strips per roll, rounded up.</strong> Strips needed = wall width ÷ roll width; strips per roll = roll length ÷ (wall height + 4 in, rounded up to the pattern repeat). A 12 × 12 ft room with 8 ft walls, one door and one window needs <strong>${wallpaperRolls(48, 8, R.double)} US double rolls</strong> (20.5 in × 33 ft). With 9 ft walls and a 27 in pattern repeat, the same room needs ${wallpaperRolls(48, 9, R.double, 27)}, because each roll yields 2 strips instead of 3. Buy one spare roll from the same batch.`,
+    card: wallpaperCard(),
+    sections: `<h2>Wallpaper rolls for common rooms</h2><p class="hgt-read">US double rolls (20.5 in × 33 ft), one door and one window, no spare included. A 27 in repeat on 9 ft walls drops each roll from 3 strips to 2, which is where most shortfalls come from.</p>${table(['Room', '8 ft walls', '9 ft walls', '9 ft, 27 in repeat', '10 ft walls'], [[8, 10], [10, 10], [10, 12], [12, 12], [12, 14], [14, 16]].map(([a, b]) => { const p = 2 * (a + b); return [`${a} × ${b} ft`, String(wallpaperRolls(p, 8, R.double)), String(wallpaperRolls(p, 9, R.double)), String(wallpaperRolls(p, 9, R.double, 27)), String(wallpaperRolls(p, 10, R.double))]; }))}
+<h2>Roll sizes</h2>${table(['Roll', 'Width', 'Length', 'Area'], Object.values(R).filter((r) => r.w).map((r) => [r.name.replace(/ \(.*$/, ''), `${r.w} in`, `${r.l} ft`, `${Math.round(r.w * r.l / 12)} sq ft`]))}
+<section class="hgt-read"><h2>Why square footage alone runs short</h2><p>Dividing wall area by roll area ignores two things: every strip is cut to the wall height plus trimming allowance, and patterned paper has to line up, so each strip starts at the same point in the repeat. The leftover end of each roll is often too short for another full strip. On an 8 ft wall each strip is about 100 in long, so a 33 ft (396 in) double roll gives only 3 strips, and a 16.5 ft single roll gives just 1, wasting almost half of it. Counting strips is the difference between finishing the room and waiting weeks for a reorder that may not match the batch color.</p>
+<ul><li><strong>Straight match:</strong> the pattern lines up across strips at the same height. Waste is up to one repeat per strip.</li><li><strong>Half-drop match:</strong> every other strip drops by half a repeat, which costs about half a repeat more per strip on average.</li><li><strong>Random match / no repeat:</strong> grasscloth, textures and solids waste the least.</li></ul></section>`,
+    faqs: [
+      ['How do I calculate how many rolls of wallpaper I need?', 'Measure the total width of the walls and the height. Divide the width by the roll width to get the number of strips. Divide the roll length by the strip length (wall height plus about 4 in, rounded up to the pattern repeat) and round down to get strips per roll. Rolls = strips ÷ strips per roll, rounded up.'],
+      ['How many rolls of wallpaper for a 12 × 12 room?', `With 8 ft walls, one door and one window, about ${wallpaperRolls(48, 8, R.double)} US double rolls (20.5 in × 33 ft), plus one spare. Small repeats rarely change that on 8 ft walls, but 9 ft walls with a 27 in repeat push it to ${wallpaperRolls(48, 9, R.double, 27)}.`],
+      ['How many rolls for an accent wall?', `A 12 ft wide, 8 ft high wall takes about 7–8 strips of 20.5 in paper, so ${wallpaperRolls(12, 8, R.double, 0, 0, 0)} double rolls. At 9 ft with a 27 in repeat it takes ${wallpaperRolls(12, 9, R.double, 27, 0, 0)}. Enter the wall width in the "total wall width" box.`],
+      ['What is a single roll vs a double roll of wallpaper?', 'In the US, wallpaper is often priced per single roll (about 28 sq ft) but sold only in double rolls (about 56 sq ft, one continuous piece). A double roll wastes less, because you get more full strips from one long piece.'],
+      ['Should I buy extra wallpaper?', 'Yes. Buy at least one extra roll with the same batch (dye lot) number. Rolls from different batches can differ slightly in color, and a spare covers mistakes and future repairs.'],
+      ['Does pattern repeat affect how much wallpaper I need?', 'Yes. Each strip must be cut to a whole number of repeats so the pattern lines up, so it matters whenever the rounded strip length leaves too little of the roll for the last strip. Depending on wall height it can add nothing, or 30–50% more paper: on 9 ft walls, a 27 in repeat cuts a 33 ft roll from 3 strips to 2.'],
+    ],
+    sources: 'Strip method as used by professional paperhangers: strips = wall width ÷ roll width; strip length = wall height + 4 in trim, rounded up to whole pattern repeats (plus half a repeat for half-drop matches). Roll sizes are common US, UK/EU (0.53 × 10.05 m) and peel-and-stick formats; use the "Other size" option for your product. Door and window deductions are partial (2.5 ft and 1.5 ft of wall width) because strips are still needed above and below them. Adhesive coverage is typical of premixed clear paste labels.',
+  }));
+
+  pages.push(toolPage({
+    path: '/carpet-calculator/', name: 'Carpet Calculator', script: '/assets/home.js', embedId: 'carpet', updated: u,
+    title: 'Carpet Calculator: Square Yards, Seams, Pad & Cost',
+    description: 'Free carpet calculator: square yards of carpet off a 12, 13.5 or 15 ft roll for each room, with seams, pad, tack strip, stairs and installed cost.',
+    h1: 'Carpet Calculator', lede: 'How much carpet to order for one room or a whole floor, the way it comes off the roll: strips of 12, 13.5 or 15 ft, with seams, pad, tack strip, stairs and cost.',
+    answer: `<strong>Carpet comes off a roll 12 ft wide, so you buy linear feet × 12 ft, not just the room's square footage.</strong> A 12 × 14 ft room is 168 sq ft (18.7 sq yd) and fits in one 12 ft strip: order <strong>${carpetSqyd(14, 12).toFixed(1)} sq yd</strong>. A 14 × 16 ft room (224 sq ft) needs two strips and a seam, about <strong>${carpetSqyd(16, 14).toFixed(1)} sq yd</strong>, or ${carpetSqyd(16, 14, 15).toFixed(1)} sq yd from a 15 ft roll. Divide square feet by 9 for square yards.`,
+    card: carpetCard(),
+    sections: `<h2>Carpet for common room sizes</h2><p class="hgt-read">Square yards to order, including 3 in trim at each end of a strip. Pad is about the room area plus 5%.</p>${table(['Room', 'Room area', '12 ft roll', '13.5 ft roll', '15 ft roll'], [[10, 10], [10, 12], [12, 12], [12, 14], [12, 16], [14, 16], [15, 20], [18, 20]].map(([a, b]) => [`${a} × ${b} ft`, `${a * b} sq ft (${(a * b / 9).toFixed(1)} sq yd)`, `${carpetSqyd(b, a).toFixed(1)} sq yd`, `${carpetSqyd(b, a, 13.5).toFixed(1)} sq yd`, `${carpetSqyd(b, a, 15).toFixed(1)} sq yd`]))}
+<section class="hgt-read"><h2>How carpet is measured and ordered</h2><ol>
+<li><strong>Measure each room</strong> wall to wall at the widest points, into closets and to the middle of door openings.</li>
+<li><strong>Pick the roll width</strong> that covers the room's width in one piece if you can. Seams cost material and show in traffic lanes.</li>
+<li><strong>Run strips the long way</strong>, add about 3 in at each end for trimming, and keep the pile facing the same direction in every piece.</li>
+<li><strong>Pad</strong> is cut to the room and has almost no waste; tack strip goes around the walls but not across doorways.</li>
+<li><strong>Stairs:</strong> each step takes about 22 in of carpet (tread, riser and the wrap over the nosing) by the stair width.</li>
+</ol><p>Pricing hard flooring instead? Get the room area from the <a href="/square-footage-calculator/">square footage calculator</a>, or count tiles with the <a href="/tile-calculator/">tile calculator</a>.</p></section>`,
+    faqs: [
+      ['How do I calculate how much carpet I need?', 'Measure the room\'s length and width. If the width is 12 ft or less, order one strip of the room length (plus 6 in) × 12 ft. If it is wider, you need more strips: strips = width ÷ roll width, rounded up, each as long as the room. Multiply total linear feet by the roll width for square feet, and divide by 9 for square yards.'],
+      ['How many square yards of carpet do I need for a 12 × 12 room?', `144 sq ft is 16 sq yd, and a 12 ft roll covers it in one piece, so order about ${carpetSqyd(12, 12).toFixed(1)} sq yd including trim.`],
+      ['How much carpet do I need for 1,000 square feet?', 'Plan on about 111 sq yd of floor area plus 10–20% for seams and roll width waste: roughly 125–135 sq yd, depending on the room shapes. Enter each room for an exact figure.'],
+      ['How much carpet do I need for stairs?', 'About 22 in of carpet per step (tread, riser and nosing) by the stair width plus trim. A 13-step, 3 ft wide stair needs roughly 75–85 sq ft (about 8.5–9.5 sq yd).'],
+      ['Why is carpet sold by the square yard?', 'Carpet prices are traditionally quoted per square yard (9 sq ft), though many stores now show per square foot. Divide a per-square-yard price by 9 to compare with a per-square-foot price.'],
+      ['How much carpet padding do I need?', 'Pad is cut to the room, so order about the room area plus 5%. It is usually 6–8 lb density, ⅜–7/16 in thick for residential carpet; check the carpet maker\'s warranty requirements.'],
+    ],
+    sources: 'Roll widths of 12, 13.5 and 15 ft are standard for broadloom carpet. Strip layout tries both directions and keeps the one using less carpet; each strip includes 3 in of trim at each end. Stair allowance is 22 in per step. Tack strip is sold in 4 ft lengths and is not installed across doorways. Prices are placeholders; installers often charge extra for stairs, furniture moving and removal of old carpet. For complex floors, have the installer measure, since they plan seams and pile direction across rooms.',
+  }));
+  return pages;
+}
+
 // ---------- Pinterest: one pin per tool, one RSS feed per board ----------
 // Pinterest's "auto-publish from RSS" maps each feed to one board (up to 5 feeds per account),
 // so tools are grouped into 5 boards and each feed item carries its pin image.
@@ -2839,7 +3062,7 @@ const PIN_BOARDS = [
   { id: 'patio-gravel', name: 'Patio, Paver & Gravel Projects', desc: 'How much gravel, pavers, base and retaining wall block to buy for patios, paths and driveways, with free calculators.', tools: ['/gravel-calculator/', '/pea-gravel-calculator/', '/driveway-gravel-calculator/', '/paver-calculator/', '/paver-base-calculator/', '/retaining-wall-calculator/', '/cubic-yard-calculator/', '/cubic-yards-to-tons-calculator/', '/sand-calculator/', '/polymeric-sand-calculator/'] },
   { id: 'pool-care', name: 'Pool Care Calculators', desc: 'Pool volume, salt and shock doses made simple, with free calculators and charts for every pool size.', tools: ['/pool-volume-calculator/', '/pool-salt-calculator/', '/pool-shock-calculator/'] },
   { id: 'diy-building', name: 'DIY Deck, Fence & Stair Building', desc: 'Material lists and span charts for decks, fences, stairs, roofs and block walls: free calculators, charts and code tips for DIY builders.', tools: ['/deck-joist-span-calculator/', '/floor-joist-span-calculator/', '/rafter-span-calculator/', '/roof-pitch-calculator/', '/roofing-calculator/', '/shingle-calculator/', '/deck-calculator/', '/fence-calculator/', '/fence-post-concrete-calculator/', '/stair-calculator/', '/stair-stringer-calculator/', '/concrete-block-calculator/', '/board-foot-calculator/', '/log-board-foot-calculator/', '/concrete-calculator/', '/concrete-slab-calculator/', '/concrete-bag-calculator/', '/deck-stain-calculator/', '/fence-stain-calculator/'] },
-  { id: 'diy-interior', name: 'DIY Tile & Drywall Projects', desc: 'How much tile, grout, thinset, drywall and paint to buy, room square footage, and AC and mini split sizing, with free calculators.', tools: ['/tile-calculator/', '/shower-tile-calculator/', '/drywall-calculator/', '/square-footage-calculator/', '/countertop-square-footage-calculator/', '/btu-calculator/', '/mini-split-size-calculator/', '/exterior-paint-calculator/'] },
+  { id: 'diy-interior', name: 'DIY Tile & Drywall Projects', desc: 'How much tile, grout, thinset, drywall and paint to buy, room square footage, and AC and mini split sizing, with free calculators.', tools: ['/tile-calculator/', '/shower-tile-calculator/', '/drywall-calculator/', '/square-footage-calculator/', '/countertop-square-footage-calculator/', '/btu-calculator/', '/mini-split-size-calculator/', '/exterior-paint-calculator/', '/wallpaper-calculator/', '/carpet-calculator/', '/siding-calculator/', '/brick-calculator/'] },
 ];
 // Each pin: a question people search on Pinterest, a small chart from the same formulas as the page, and a description.
 function pinData() {
@@ -2895,13 +3118,17 @@ function pinData() {
     '/floor-joist-span-calculator/': ['Floor joist span chart', ['Joist (16 in o.c.)', 'Doug fir', 'SPF'], ['2x6', '2x8', '2x10', '2x12'].map((z) => [z.replace('x', '×'), ftInS(spanInches('dfl', z, 16, FLOOR_LOAD())), ftInS(spanInches('spf', z, 16, FLOOR_LOAD()))])],
     '/rafter-span-calculator/': ['How far can a rafter span?', ['Rafter (16 in)', '30 psf snow', '50 psf snow'], ['2x6', '2x8', '2x10', '2x12'].map((z) => [z.replace('x', '×'), ftInS(spanInches('dfl', z, 16, RAFTER_LOAD('snow30'))), ftInS(spanInches('dfl', z, 16, RAFTER_LOAD('snow50')))])],
     '/fertilizer-calculator/': ['How much fertilizer per 1,000 sq ft?', ['N-P-K', 'For 1 lb N'], ['10-10-10', '16-4-8', '24-0-6', '29-0-4', '32-0-4', '46-0-0'].map((v) => [v, `${(100 / Number(v.split('-')[0])).toFixed(1)} lb`])],
+    '/siding-calculator/': ['How much siding do I need?', ['House (9 ft walls)', 'Squares', 'Vinyl boxes'], [[40, 25], [50, 30], [60, 30], [60, 40]].map(([L, W]) => { const r = sidingRow(L, W, 9, SIDING.products.vinyl); return [`${L} × ${W} ft`, (r.order / 100).toFixed(1), String(r.qty)]; })],
+    '/brick-calculator/': ['How many bricks per square foot?', ['Brick', 'Per sq ft', 'Per 100 sq ft'], ['modular', 'queen', 'king', 'utility'].map((k) => [BRICK.bricks[k].name.replace(/ \(.*$/, ''), brickPer(BRICK.bricks[k]).toFixed(2), fmtInt(Math.round(brickPer(BRICK.bricks[k]) * 100))])],
+    '/wallpaper-calculator/': ['How many rolls of wallpaper?', ['Room', '8 ft walls', '9 ft, 27 in repeat'], [[10, 10], [10, 12], [12, 12], [12, 14], [14, 16]].map(([a, b]) => [`${a} × ${b} ft`, String(wallpaperRolls(2 * (a + b), 8, WALLPAPER.rolls.double)), String(wallpaperRolls(2 * (a + b), 9, WALLPAPER.rolls.double, 27))])],
+    '/carpet-calculator/': ['How much carpet do I need?', ['Room', 'Sq ft', 'Order (sq yd)'], [[10, 10], [12, 12], [12, 14], [14, 16], [15, 20]].map(([a, b]) => [`${a} × ${b} ft`, String(a * b), carpetSqyd(b, a).toFixed(1)])],
     '/drywall-calculator/': ['How many sheets of drywall?', ['Room', '4×8 sheets', '4×12'], [[10, 10], [12, 12], [12, 14], [14, 16]].map(([l, w]) => [`${l} × ${w} ft`, String(drywallRow(l, w).sheets), String(drywallRow(l, w, 8, 48).sheets)])],
   };
   const tools = ALL_TOOLS();
   return PIN_BOARDS.flatMap((b) => b.tools.map((path) => {
     const t = tools.find((x) => x[2] === path);
     const [q, head, rows] = P[path];
-    const updated = [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
+    const updated = BATCH6_TOOLS.some((x) => x[2] === path) ? B6_UPDATED : [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
     return { slug: path.replace(/\//g, ''), path, board: b.id, icon: t[0], name: t[1], text: t[3], q, head, rows, updated };
   }));
 }
@@ -2981,7 +3208,7 @@ async function main() {
     urls.push([p.path, 0.8]);
   }
   await write(ZONE_IDX, zoneIndex(zones, usCounts, meta));
-  for (const p of [...batch5Pages(), ...batch4Pages(), ...batch3Pages(), ...batch2Pages(), ...stairPages(), ...gravelPages(), ...poolPages(), ...paverPages(), sodCalcPage(), seedCalcPage(), blockCalcPage(), retainingCalcPage()]) {
+  for (const p of [...batch6Pages(), ...batch5Pages(), ...batch4Pages(), ...batch3Pages(), ...batch2Pages(), ...stairPages(), ...gravelPages(), ...poolPages(), ...paverPages(), sodCalcPage(), seedCalcPage(), blockCalcPage(), retainingCalcPage()]) {
     await write(p.path, p.html);
     urls.push([p.path, 0.9]);
   }
@@ -3016,7 +3243,7 @@ Cite as: ${BRAND}, ${SITE}/frost-dates/ (data: NOAA NCEI 1991–2020 U.S. Climat
 ## Tools
 - [Frost dates by ZIP code](${SITE}/frost-dates/): nearest-station frost dates for any U.S. ZIP code
 - [Hardiness zone by ZIP code](${SITE}${ZONE_IDX}): USDA 2023 plant hardiness zone for ${fmtInt(zoneMeta.zips)} ZIP codes, with frost dates
-${[...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS].map((t) => `- [${t[1]}](${SITE}${t[2]}): ${t[3]}`).join('\n')}
+${[...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS, ...BATCH6_TOOLS].map((t) => `- [${t[1]}](${SITE}${t[2]}): ${t[3]}`).join('\n')}
 - [Sod calculator](${SITE}/sod-calculator/): square feet, pallets (about 450 sq ft each), 16x24 in slabs or 2x5 ft rolls, topsoil and cost
 - [Grass seed calculator](${SITE}/grass-seed-calculator/): pounds of seed and bag sizes by grass type for new lawns or overseeding, from University of Tennessee Extension rates
 - [Concrete block calculator](${SITE}/concrete-block-calculator/): CMU blocks (1.125 per sq ft for 8x8x16), mortar bags, core grout, rebar and footing concrete
