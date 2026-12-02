@@ -424,6 +424,10 @@ ${card(['🧩', 'Embed Our Tools', '/embed/', 'Add the frost lookup or any calcu
 <div class="hgt-grid">
 ${BATCH1_TOOLS.map((t) => card(t, 'New')).join('\n')}
 </div>
+<h2>Trim and wall framing</h2>
+<div class="hgt-grid">
+${BATCH7_TOOLS.map((t) => card(t, 'New')).join('\n')}
+</div>
 <h2>Siding, brick, wallpaper and carpet</h2>
 <div class="hgt-grid">
 ${BATCH6_TOOLS.map((t) => card(t, 'New')).join('\n')}
@@ -466,7 +470,7 @@ ${MAIN_TOOLS.map((t) => card(t)).join('\n')}
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: `${BRAND} Tools`, inLanguage: 'en-US', publisher: { '@id': ORG_ID } },
     orgRef,
     { '@type': 'CollectionPage', '@id': `${SITE}/#webpage`, url: `${SITE}/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` },
-      mainEntity: { '@type': 'ItemList', itemListElement: [['Frost Dates by ZIP Code', `${SITE}/frost-dates/`], ['Hardiness Zone by ZIP Code', `${SITE}${ZONE_IDX}`], ...BATCH1_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH1_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH6_TOOLS.map((t) => [t[1], SITE + t[2]]), ...LAWN_TOOLS.map((t) => [t[1], SITE + t[2]]), ...CALC_TOOLS.map((t) => [t[1], SITE + t[2]]), ...MAIN_TOOLS.map((t) => [t[1], t[2]])].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u })) } },
+      mainEntity: { '@type': 'ItemList', itemListElement: [['Frost Dates by ZIP Code', `${SITE}/frost-dates/`], ['Hardiness Zone by ZIP Code', `${SITE}${ZONE_IDX}`], ...BATCH1_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH1_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH2_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH3_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH4_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH5_VARIANTS.map((t) => [t[1], SITE + t[2]]), ...BATCH6_TOOLS.map((t) => [t[1], SITE + t[2]]), ...BATCH7_TOOLS.map((t) => [t[1], SITE + t[2]]), ...LAWN_TOOLS.map((t) => [t[1], SITE + t[2]]), ...CALC_TOOLS.map((t) => [t[1], SITE + t[2]]), ...MAIN_TOOLS.map((t) => [t[1], t[2]])].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u })) } },
   ];
   return page({ path, title, description, body, schema, scripts: ['/assets/frost.js'] });
 }
@@ -1093,7 +1097,7 @@ ${priceInput('pLb', 'Seed per lb', 4)}${priceInput('pStraw', 'Straw per bale', 1
 const ALL_TOOLS = () => [
   ['🌡️', 'Hardiness Zone by ZIP', ZONE_IDX, 'Your USDA 2023 zone and local frost dates.'],
   ['❄️', 'Frost Dates by ZIP', '/frost-dates/', 'Last and first frost from the nearest NOAA station.'],
-  ...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS, ...BATCH6_TOOLS, ...LAWN_TOOLS, ...CALC_TOOLS,
+  ...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS, ...BATCH6_TOOLS, ...BATCH7_TOOLS, ...LAWN_TOOLS, ...CALC_TOOLS,
 ];
 // Each tool page links to its siblings so link equity and visitors flow across the cluster.
 const FAMILY = {
@@ -1108,6 +1112,7 @@ const FAMILY = {
   '/topsoil-calculator/': 'lawn', '/fertilizer-calculator/': 'lawn', '/sand-calculator/': 'ground', '/polymeric-sand-calculator/': 'ground',
   '/deck-calculator/': 'stairs', '/fence-calculator/': 'fence', '/fence-post-concrete-calculator/': 'fence', '/tile-calculator/': 'interior', '/shower-tile-calculator/': 'interior', '/drywall-calculator/': 'interior',
   '/siding-calculator/': 'roof', '/brick-calculator/': 'masonry', '/wallpaper-calculator/': 'interior', '/carpet-calculator/': 'interior',
+  '/baseboard-calculator/': 'interior', '/stud-calculator/': 'stairs',
 };
 const NEAR = { roof: ['stairs', 'interior'], hvac: ['interior'], fence: ['stairs', 'ground'], interior: ['stairs', 'masonry'], stairs: ['roof', 'fence', 'masonry', 'ground'], ground: ['masonry', 'lawn'], pool: ['lawn', 'ground'], lawn: ['climate', 'ground'], masonry: ['ground', 'stairs'], climate: ['lawn'] };
 const rank = (path) => (t) => { const a = FAMILY[path], b = FAMILY[t[2]]; return a === b ? 0 : (NEAR[a] || []).indexOf(b) >= 0 ? 1 + (NEAR[a] || []).indexOf(b) : 9; };
@@ -1245,6 +1250,8 @@ const EMBEDS = [
   { id: 'siding', name: 'Siding calculator', tool: '/siding-calculator/', height: 1000, card: () => sidingCard(true), script: '/assets/home.js' },
   { id: 'brick', name: 'Brick calculator', tool: '/brick-calculator/', height: 900, card: () => brickCard(true), script: '/assets/home.js' },
   { id: 'wallpaper', name: 'Wallpaper calculator', tool: '/wallpaper-calculator/', height: 950, card: () => wallpaperCard(true), script: '/assets/home.js' },
+  { id: 'baseboard', name: 'Baseboard and trim calculator', tool: '/baseboard-calculator/', height: 860, card: () => trimCard(true), script: '/assets/finish.js' },
+  { id: 'studs', name: 'Stud calculator', tool: '/stud-calculator/', height: 860, card: () => studCard(true), script: '/assets/finish.js' },
   { id: 'carpet', name: 'Carpet calculator', tool: '/carpet-calculator/', height: 950, card: () => carpetCard(true), script: '/assets/home.js' },
 ];
 const embedSnippet = (e) => `<iframe src="${SITE}/embed/${e.id}/" title="${e.name}" width="100%" height="${e.height}" style="border:0;max-width:640px" loading="lazy"></iframe>
@@ -3054,6 +3061,98 @@ function batch6Pages() {
   return pages;
 }
 
+// ---------- batch 7: trim molding and wall framing ----------
+const B7_UPDATED = '2026-12-02';
+const TRIM = {
+  types: {
+    base: { name: 'Baseboard', doors: true }, shoe: { name: 'Quarter round or base shoe', doors: true },
+    crown: { name: 'Crown molding', doors: false }, chair: { name: 'Chair rail', doors: true },
+  },
+  lengths: [8, 10, 12, 14, 16], doorW: 3, nailsPerFt: 1.5, defaultRow: [12, 12],
+};
+const FRAMING = {
+  heights: { 8: { name: '8 ft wall (92⅝ in precut studs)' }, 9: { name: '9 ft wall (104⅝ in precut studs)' }, 10: { name: '10 ft wall (116⅝ in precut studs)' } },
+  spacings: [12, 16, 24], plates: 3, perOpening: 2, perCorner: 2, plateLens: [8, 10, 12, 16], defaultRow: [12, 1],
+};
+const BATCH7_TOOLS = [
+  ['📏', 'Baseboard & Trim Calculator', '/baseboard-calculator/', 'Linear feet and pieces of baseboard, shoe, crown or chair rail, plus nails.'],
+  ['🪚', 'Stud Calculator', '/stud-calculator/', 'Studs, plates and lumber cost to frame a wall at 12, 16 or 24 in on center.'],
+];
+const finRows = (legend, add) => `<fieldset class="hgt-calc__set"><legend>${legend}</legend><div data-rows></div>
+<button type="button" class="hgt-btn hgt-btn--ghost hgt-calc__add" data-add>${add}</button></fieldset>`;
+const trimCard = (embed = false) => calcShell('data-hgt-fin="trim"', TRIM, `${finRows('Rooms', '+ Add another room')}
+<div class="hgt-calc__grid">
+${field('Molding', selectIn('type', Object.entries(TRIM.types).map(([k, v]) => [k, v.name]), 'base'))}
+${field('Piece length', selectIn('plen', TRIM.lengths.map((l) => [l, `${l} ft`]), 16))}
+${field('Doorways', numIn('doors', 1, '1'))}
+${field('Door width (ft)', numIn('doorw', TRIM.doorW, '0.5'))}
+${field('Extra lengths (closets, halls) ft', numIn('extra', 0, '1'))}
+${field('Waste allowance (%)', numIn('waste', 10, '1'))}
+</div>
+${priceGrid('Price (edit to match your store)', [['pFt', 'Per linear foot', 1.5]])}`, embed);
+const studCard = (embed = false) => calcShell('data-hgt-fin="studs"', FRAMING, `${finRows('Walls (length and number of door or window openings)', '+ Add another wall')}
+<div class="hgt-calc__grid">
+${field('Wall height', selectIn('height', Object.entries(FRAMING.heights).map(([k, v]) => [k, v.name]), 8))}
+${field('Stud spacing', selectIn('oc', FRAMING.spacings.map((x) => [x, `${x} in on center`]), 16))}
+${field('Corners and T-intersections', numIn('corners', 2, '1'))}
+${field('Plate board length', selectIn('plen', FRAMING.plateLens.map((l) => [l, `${l} ft`]), 16))}
+${field('Waste allowance (%)', numIn('waste', 10, '1'))}
+</div>
+${priceGrid('Prices (edit to match your store)', [['pStud', 'Stud', 4.5], ['pPlate', 'Plate board', 9]])}`, embed);
+
+// The same formulas as finish.js, so page tables match the calculator.
+const trimFeet = (L, W, doors = 1, waste = 0.1, doorW = 3) => Math.ceil((2 * (L + W) - doors * doorW) * (1 + waste) - 1e-9);
+const studCount = (walls, oc = 16, corners = 2, waste = 0.1) => {
+  let base = 0, open = 0, plateLf = 0;
+  walls.forEach(([L, o]) => { base += Math.floor(L * 12 / oc + 1e-9) + 1; open += o; plateLf += L * FRAMING.plates; });
+  const raw = base + open * FRAMING.perOpening + corners * FRAMING.perCorner;
+  return { base, raw, studs: Math.ceil(raw * (1 + waste) - 1e-9), plateLf };
+};
+
+function batch7Pages() {
+  const pages = [], u = B7_UPDATED;
+  const t12 = trimFeet(12, 12);
+  pages.push(toolPage({
+    path: '/baseboard-calculator/', name: 'Baseboard & Trim Calculator', script: '/assets/finish.js', embedId: 'baseboard', updated: u,
+    title: 'Baseboard Calculator: Linear Feet & Pieces of Trim',
+    description: 'Free baseboard calculator: linear feet and 8–16 ft pieces of baseboard, quarter round, crown molding or chair rail for any rooms, minus doorways, with nails and cost.',
+    h1: 'Baseboard & Trim Calculator', lede: 'Add your rooms, pick the molding and piece length, and get the linear feet, pieces and nails to buy. Doorways are subtracted for baseboard, shoe and chair rail but not crown.',
+    answer: `<strong>Linear feet = room perimeter − door openings, plus 10% for cuts.</strong> A 12 × 12 ft room with one 3 ft doorway needs 48 − 3 = 45 ft, or about <strong>${t12} ft with waste: ${Math.ceil(t12 / 16 - 1e-9)} pieces of 16 ft</strong> or ${Math.ceil(t12 / 8 - 1e-9)} pieces of 8 ft. Crown molding runs over doors, so it uses the full 48 ft plus waste.`,
+    card: trimCard(),
+    sections: `<h2>Baseboard for common rooms (1 doorway, +10%)</h2>${table(['Room', 'Linear feet', '8 ft pieces', '12 ft pieces', '16 ft pieces'], [[10, 10], [10, 12], [12, 12], [12, 14], [14, 16], [16, 20], [20, 24]].map(([l, w]) => { const f = trimFeet(l, w); return [`${l} × ${w} ft`, f, Math.ceil(f / 8 - 1e-9), Math.ceil(f / 12 - 1e-9), Math.ceil(f / 16 - 1e-9)]; }))}
+<p class="hgt-read">Longer pieces mean fewer joints (scarf joints) along a wall, so buy pieces at least as long as your longest wall where you can carry them.</p>`,
+    faqs: [
+      ['How do I calculate how much baseboard I need?', 'Add the perimeter of each room (2 × length + 2 × width), subtract the width of each doorway, add 10% for corner cuts and mistakes, then divide by the length of the pieces you will buy and round up.'],
+      ['How much baseboard for a 12 × 12 room?', `About ${t12} linear feet with one doorway and 10% extra: ${Math.ceil(t12 / 16 - 1e-9)} pieces of 16 ft or ${Math.ceil(t12 / 8 - 1e-9)} pieces of 8 ft.`],
+      ['Do you subtract doors for crown molding?', 'No. Crown molding runs along the top of the wall, above the doors, so use the full room perimeter. Subtract doorways only for baseboard, base shoe and chair rail.'],
+      ['How much extra trim should I buy?', 'Add 10% for a typical room with square corners, and 15% for rooms with many outside corners, bay windows or angled walls, because every miter cut wastes a little.'],
+      ['How many nails do I need for baseboard?', 'About two finish or brad nails at every stud (16 in on center), which works out to roughly 1.5 nails per linear foot, plus a couple at each outside corner.'],
+    ],
+    sources: `Perimeter method: 2 × (length + width) per room, minus doorways (default ${TRIM.doorW} ft each) for baseboard, shoe and chair rail; crown runs over doors. Nails at about ${TRIM.nailsPerFt} per linear foot (two per stud at 16 in on center). Piece lengths are typical lumberyard stock.`,
+  }));
+  const s1 = studCount([[12, 1]], 16, 0, 0);
+  pages.push(toolPage({
+    path: '/stud-calculator/', name: 'Stud Calculator', script: '/assets/finish.js', embedId: 'studs', updated: u,
+    title: 'Stud Calculator: How Many Studs for a Wall? (16 or 24 in O.C.)',
+    description: 'Free stud calculator: how many studs, top and bottom plates and lumber cost to frame walls at 12, 16 or 24 in on center, with doors, windows, corners and waste.',
+    h1: 'Stud Calculator', lede: 'Add each wall with its door and window openings, choose the stud spacing, and get the studs, plate boards and lumber cost for a non-structural or standard partition wall.',
+    answer: `<strong>Studs = wall length (in) ÷ spacing (in), rounded down, + 1; then add 2 per door or window and 2 per corner, plus 10%.</strong> A 12 ft wall at 16 in on center needs ${s1.base} studs, or ${s1.raw} with one opening. Plates: 3 × wall length (one bottom, two top) = 36 linear ft.`,
+    card: studCard(),
+    sections: `<h2>Studs per wall length (no openings, before waste)</h2>${table(['Wall length', '12 in o.c.', '16 in o.c.', '24 in o.c.'], [4, 8, 10, 12, 16, 20, 24].map((L) => [`${L} ft`, ...[12, 16, 24].map((oc) => studCount([[L, 0]], oc, 0, 0).base)]))}
+<p class="hgt-read">A quick check: at 16 in on center you need about ¾ of a stud per foot of wall, plus one. Many builders simply buy one stud per linear foot, which covers openings, corners and blocking.</p>
+<h2>Precut stud lengths</h2>${table(['Ceiling height', 'Precut stud', 'Why'], [['8 ft', '92⅝ in', 'With 3 plates (4½ in) gives a 97⅛ in wall for 8 ft drywall plus ceiling board'], ['9 ft', '104⅝ in', 'Same idea for 9 ft ceilings'], ['10 ft', '116⅝ in', 'Same idea for 10 ft ceilings']])}`,
+    faqs: [
+      ['How many studs do I need for a 12 ft wall?', `${studCount([[12, 0]], 16, 0, 0).base} studs at 16 in on center (${studCount([[12, 0]], 24, 0, 0).base} at 24 in), plus 2 for each door or window and 2 for each corner, then about 10% extra.`],
+      ['How do you calculate how many studs you need?', 'Multiply the wall length in feet by 12, divide by the stud spacing in inches, round down and add one for the end. Add two studs per opening (jack studs), two per corner or wall intersection, and 10% for crooked boards and blocking.'],
+      ['Should studs be 16 or 24 inches apart?', '16 in on center is standard for most house walls and gives stiffer walls for drywall and cabinets. 24 in is allowed for many non-bearing and some bearing walls under the building code and saves lumber; check your local code.'],
+      ['How many plates does a wall need?', 'Three: one bottom (sole) plate and a double top plate. That is three times the wall length in linear feet. Use pressure-treated lumber for a bottom plate on concrete.'],
+      ['What length studs do I buy for an 8 ft ceiling?', '92⅝ in precut studs. With a bottom plate and a double top plate they make a 97⅛ in wall, which fits 8 ft drywall plus the ceiling board.'],
+    ],
+    sources: `Layout from standard platform framing: studs at the chosen spacing plus one, ${FRAMING.perOpening} extra per opening (jack studs; kings take the place of layout studs) and ${FRAMING.perCorner} per corner or intersection, ${FRAMING.plates} plates per wall. Headers, cripples and blocking vary by design and are covered by the waste allowance. Load-bearing walls and headers must follow the IRC or your local code (<a href="${IRC_FLOOR_URL.replace('chapter-5-floors', 'chapter-6-wall-construction')}" rel="nofollow">IRC chapter 6</a>).`,
+  }));
+  return pages;
+}
+
 // ---------- Pinterest: one pin per tool, one RSS feed per board ----------
 // Pinterest's "auto-publish from RSS" maps each feed to one board (up to 5 feeds per account),
 // so tools are grouped into 5 boards and each feed item carries its pin image.
@@ -3061,8 +3160,8 @@ const PIN_BOARDS = [
   { id: 'lawn-garden', name: 'Lawn & Garden Calculators', desc: 'Free calculators and charts for lawns and gardens: grass seed, sod, raised bed and potting soil, frost dates and hardiness zones by ZIP code.', tools: ['/topsoil-calculator/', '/fertilizer-calculator/', '/grass-seed-calculator/', '/sod-calculator/', '/raised-bed-soil-calculator/', '/potting-soil-calculator/', '/acreage-calculator/', '/square-feet-to-acres-calculator/', '/hardiness-zones/', '/frost-dates/'] },
   { id: 'patio-gravel', name: 'Patio, Paver & Gravel Projects', desc: 'How much gravel, pavers, base and retaining wall block to buy for patios, paths and driveways, with free calculators.', tools: ['/gravel-calculator/', '/pea-gravel-calculator/', '/driveway-gravel-calculator/', '/paver-calculator/', '/paver-base-calculator/', '/retaining-wall-calculator/', '/cubic-yard-calculator/', '/cubic-yards-to-tons-calculator/', '/sand-calculator/', '/polymeric-sand-calculator/'] },
   { id: 'pool-care', name: 'Pool Care Calculators', desc: 'Pool volume, salt and shock doses made simple, with free calculators and charts for every pool size.', tools: ['/pool-volume-calculator/', '/pool-salt-calculator/', '/pool-shock-calculator/'] },
-  { id: 'diy-building', name: 'DIY Deck, Fence & Stair Building', desc: 'Material lists and span charts for decks, fences, stairs, roofs and block walls: free calculators, charts and code tips for DIY builders.', tools: ['/deck-joist-span-calculator/', '/floor-joist-span-calculator/', '/rafter-span-calculator/', '/roof-pitch-calculator/', '/roofing-calculator/', '/shingle-calculator/', '/deck-calculator/', '/fence-calculator/', '/fence-post-concrete-calculator/', '/stair-calculator/', '/stair-stringer-calculator/', '/concrete-block-calculator/', '/board-foot-calculator/', '/log-board-foot-calculator/', '/concrete-calculator/', '/concrete-slab-calculator/', '/concrete-bag-calculator/', '/deck-stain-calculator/', '/fence-stain-calculator/'] },
-  { id: 'diy-interior', name: 'DIY Tile & Drywall Projects', desc: 'How much tile, grout, thinset, drywall and paint to buy, room square footage, and AC and mini split sizing, with free calculators.', tools: ['/tile-calculator/', '/shower-tile-calculator/', '/drywall-calculator/', '/square-footage-calculator/', '/countertop-square-footage-calculator/', '/btu-calculator/', '/mini-split-size-calculator/', '/exterior-paint-calculator/', '/wallpaper-calculator/', '/carpet-calculator/', '/siding-calculator/', '/brick-calculator/'] },
+  { id: 'diy-building', name: 'DIY Deck, Fence & Stair Building', desc: 'Material lists and span charts for decks, fences, stairs, roofs and block walls: free calculators, charts and code tips for DIY builders.', tools: ['/stud-calculator/', '/deck-joist-span-calculator/', '/floor-joist-span-calculator/', '/rafter-span-calculator/', '/roof-pitch-calculator/', '/roofing-calculator/', '/shingle-calculator/', '/deck-calculator/', '/fence-calculator/', '/fence-post-concrete-calculator/', '/stair-calculator/', '/stair-stringer-calculator/', '/concrete-block-calculator/', '/board-foot-calculator/', '/log-board-foot-calculator/', '/concrete-calculator/', '/concrete-slab-calculator/', '/concrete-bag-calculator/', '/deck-stain-calculator/', '/fence-stain-calculator/'] },
+  { id: 'diy-interior', name: 'DIY Tile & Drywall Projects', desc: 'How much tile, grout, thinset, drywall and paint to buy, room square footage, and AC and mini split sizing, with free calculators.', tools: ['/tile-calculator/', '/shower-tile-calculator/', '/drywall-calculator/', '/square-footage-calculator/', '/countertop-square-footage-calculator/', '/btu-calculator/', '/mini-split-size-calculator/', '/exterior-paint-calculator/', '/wallpaper-calculator/', '/carpet-calculator/', '/siding-calculator/', '/brick-calculator/', '/baseboard-calculator/'] },
 ];
 // Each pin: a question people search on Pinterest, a small chart from the same formulas as the page, and a description.
 function pinData() {
@@ -3122,13 +3221,15 @@ function pinData() {
     '/brick-calculator/': ['How many bricks per square foot?', ['Brick', 'Per sq ft', 'Per 100 sq ft'], ['modular', 'queen', 'king', 'utility'].map((k) => [BRICK.bricks[k].name.replace(/ \(.*$/, ''), brickPer(BRICK.bricks[k]).toFixed(2), fmtInt(Math.round(brickPer(BRICK.bricks[k]) * 100))])],
     '/wallpaper-calculator/': ['How many rolls of wallpaper?', ['Room', '8 ft walls', '9 ft, 27 in repeat'], [[10, 10], [10, 12], [12, 12], [12, 14], [14, 16]].map(([a, b]) => [`${a} × ${b} ft`, String(wallpaperRolls(2 * (a + b), 8, WALLPAPER.rolls.double)), String(wallpaperRolls(2 * (a + b), 9, WALLPAPER.rolls.double, 27))])],
     '/carpet-calculator/': ['How much carpet do I need?', ['Room', 'Sq ft', 'Order (sq yd)'], [[10, 10], [12, 12], [12, 14], [14, 16], [15, 20]].map(([a, b]) => [`${a} × ${b} ft`, String(a * b), carpetSqyd(b, a).toFixed(1)])],
+    '/baseboard-calculator/': ['How much baseboard do I need?', ['Room', 'Linear ft', '16 ft pieces'], [[10, 10], [12, 12], [12, 14], [14, 16], [16, 20]].map(([l, w]) => { const f = trimFeet(l, w); return [`${l} × ${w} ft`, String(f), String(Math.ceil(f / 16 - 1e-9))]; })],
+    '/stud-calculator/': ['How many studs for a wall?', ['Wall', '16 in o.c.', '24 in o.c.'], [8, 10, 12, 16, 20].map((L) => [`${L} ft`, String(studCount([[L, 0]], 16, 0, 0).base), String(studCount([[L, 0]], 24, 0, 0).base)])],
     '/drywall-calculator/': ['How many sheets of drywall?', ['Room', '4×8 sheets', '4×12'], [[10, 10], [12, 12], [12, 14], [14, 16]].map(([l, w]) => [`${l} × ${w} ft`, String(drywallRow(l, w).sheets), String(drywallRow(l, w, 8, 48).sheets)])],
   };
   const tools = ALL_TOOLS();
   return PIN_BOARDS.flatMap((b) => b.tools.map((path) => {
     const t = tools.find((x) => x[2] === path);
     const [q, head, rows] = P[path];
-    const updated = BATCH6_TOOLS.some((x) => x[2] === path) ? B6_UPDATED : [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
+    const updated = BATCH7_TOOLS.some((x) => x[2] === path) ? B7_UPDATED : BATCH6_TOOLS.some((x) => x[2] === path) ? B6_UPDATED : [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
     return { slug: path.replace(/\//g, ''), path, board: b.id, icon: t[0], name: t[1], text: t[3], q, head, rows, updated };
   }));
 }
@@ -3208,7 +3309,7 @@ async function main() {
     urls.push([p.path, 0.8]);
   }
   await write(ZONE_IDX, zoneIndex(zones, usCounts, meta));
-  for (const p of [...batch6Pages(), ...batch5Pages(), ...batch4Pages(), ...batch3Pages(), ...batch2Pages(), ...stairPages(), ...gravelPages(), ...poolPages(), ...paverPages(), sodCalcPage(), seedCalcPage(), blockCalcPage(), retainingCalcPage()]) {
+  for (const p of [...batch7Pages(), ...batch6Pages(), ...batch5Pages(), ...batch4Pages(), ...batch3Pages(), ...batch2Pages(), ...stairPages(), ...gravelPages(), ...poolPages(), ...paverPages(), sodCalcPage(), seedCalcPage(), blockCalcPage(), retainingCalcPage()]) {
     await write(p.path, p.html);
     urls.push([p.path, 0.9]);
   }
@@ -3243,7 +3344,7 @@ Cite as: ${BRAND}, ${SITE}/frost-dates/ (data: NOAA NCEI 1991–2020 U.S. Climat
 ## Tools
 - [Frost dates by ZIP code](${SITE}/frost-dates/): nearest-station frost dates for any U.S. ZIP code
 - [Hardiness zone by ZIP code](${SITE}${ZONE_IDX}): USDA 2023 plant hardiness zone for ${fmtInt(zoneMeta.zips)} ZIP codes, with frost dates
-${[...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS, ...BATCH6_TOOLS].map((t) => `- [${t[1]}](${SITE}${t[2]}): ${t[3]}`).join('\n')}
+${[...BATCH1_TOOLS, ...BATCH1_VARIANTS, ...BATCH2_TOOLS, ...BATCH2_VARIANTS, ...BATCH3_TOOLS, ...BATCH3_VARIANTS, ...BATCH4_TOOLS, ...BATCH4_VARIANTS, ...BATCH5_TOOLS, ...BATCH5_VARIANTS, ...BATCH6_TOOLS, ...BATCH7_TOOLS].map((t) => `- [${t[1]}](${SITE}${t[2]}): ${t[3]}`).join('\n')}
 - [Sod calculator](${SITE}/sod-calculator/): square feet, pallets (about 450 sq ft each), 16x24 in slabs or 2x5 ft rolls, topsoil and cost
 - [Grass seed calculator](${SITE}/grass-seed-calculator/): pounds of seed and bag sizes by grass type for new lawns or overseeding, from University of Tennessee Extension rates
 - [Concrete block calculator](${SITE}/concrete-block-calculator/): CMU blocks (1.125 per sq ft for 8x8x16), mortar bags, core grout, rebar and footing concrete
