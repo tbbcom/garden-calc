@@ -1112,7 +1112,7 @@ const FAMILY = {
   '/topsoil-calculator/': 'lawn', '/fertilizer-calculator/': 'lawn', '/sand-calculator/': 'ground', '/polymeric-sand-calculator/': 'ground',
   '/deck-calculator/': 'stairs', '/fence-calculator/': 'fence', '/fence-post-concrete-calculator/': 'fence', '/tile-calculator/': 'interior', '/shower-tile-calculator/': 'interior', '/drywall-calculator/': 'interior',
   '/siding-calculator/': 'roof', '/brick-calculator/': 'masonry', '/wallpaper-calculator/': 'interior', '/carpet-calculator/': 'interior',
-  '/baseboard-calculator/': 'interior', '/stud-calculator/': 'stairs',
+  '/baseboard-calculator/': 'interior', '/stud-calculator/': 'stairs', '/paint-calculator/': 'interior',
 };
 const NEAR = { roof: ['stairs', 'interior'], hvac: ['interior'], fence: ['stairs', 'ground'], interior: ['stairs', 'masonry'], stairs: ['roof', 'fence', 'masonry', 'ground'], ground: ['masonry', 'lawn'], pool: ['lawn', 'ground'], lawn: ['climate', 'ground'], masonry: ['ground', 'stairs'], climate: ['lawn'] };
 const rank = (path) => (t) => { const a = FAMILY[path], b = FAMILY[t[2]]; return a === b ? 0 : (NEAR[a] || []).indexOf(b) >= 0 ? 1 + (NEAR[a] || []).indexOf(b) : 9; };
@@ -1251,6 +1251,7 @@ const EMBEDS = [
   { id: 'brick', name: 'Brick calculator', tool: '/brick-calculator/', height: 900, card: () => brickCard(true), script: '/assets/home.js' },
   { id: 'wallpaper', name: 'Wallpaper calculator', tool: '/wallpaper-calculator/', height: 950, card: () => wallpaperCard(true), script: '/assets/home.js' },
   { id: 'baseboard', name: 'Baseboard and trim calculator', tool: '/baseboard-calculator/', height: 860, card: () => trimCard(true), script: '/assets/finish.js' },
+  { id: 'paint', name: 'Paint calculator', tool: '/paint-calculator/', height: 940, card: () => paintCard(true), script: '/assets/finish.js' },
   { id: 'studs', name: 'Stud calculator', tool: '/stud-calculator/', height: 860, card: () => studCard(true), script: '/assets/finish.js' },
   { id: 'carpet', name: 'Carpet calculator', tool: '/carpet-calculator/', height: 950, card: () => carpetCard(true), script: '/assets/home.js' },
 ];
@@ -3077,7 +3078,18 @@ const FRAMING = {
 const BATCH7_TOOLS = [
   ['📏', 'Baseboard & Trim Calculator', '/baseboard-calculator/', 'Linear feet and pieces of baseboard, shoe, crown or chair rail, plus nails.'],
   ['🪚', 'Stud Calculator', '/stud-calculator/', 'Studs, plates and lumber cost to frame a wall at 12, 16 or 24 in on center.'],
+  ['🖌️', 'Paint Calculator', '/paint-calculator/', 'Gallons of interior wall, ceiling and trim paint plus primer for any rooms.'],
 ];
+const PAINT_UPDATED = '2026-12-18';
+// Interior coverage: typical label figures for one coat (350–400 sq ft/gal smooth, less on texture).
+const PAINT = {
+  surfaces: {
+    smooth: { name: 'Smooth, previously painted', cover: 400 },
+    textured: { name: 'Textured, knockdown or popcorn', cover: 300 },
+    porous: { name: 'Bare plaster, brick or block', cover: 250 },
+  },
+  door: 21, window: 15, ceilCover: 400, primerCover: 300, trimShare: 0.1, defaultRow: [12, 12],
+};
 const finRows = (legend, add) => `<fieldset class="hgt-calc__set"><legend>${legend}</legend><div data-rows></div>
 <button type="button" class="hgt-btn hgt-btn--ghost hgt-calc__add" data-add>${add}</button></fieldset>`;
 const trimCard = (embed = false) => calcShell('data-hgt-fin="trim"', TRIM, `${finRows('Rooms', '+ Add another room')}
@@ -3100,7 +3112,21 @@ ${field('Waste allowance (%)', numIn('waste', 10, '1'))}
 </div>
 ${priceGrid('Prices (edit to match your store)', [['pStud', 'Stud', 4.5], ['pPlate', 'Plate board', 9]])}`, embed);
 
+const paintCard = (embed = false) => calcShell('data-hgt-fin="paint"', PAINT, `${finRows('Rooms (floor length and width)', '+ Add another room')}
+<div class="hgt-calc__grid">
+${field('Wall height (ft)', numIn('height', 8, '0.5'))}
+${field('Coats', selectIn('coats', [[1, '1 coat (same color refresh)'], [2, '2 coats (recommended)'], [3, '3 coats (big color change)']], 2))}
+${field('Wall surface', selectIn('surface', Object.entries(PAINT.surfaces).map(([k, v]) => [k, `${v.name} (${v.cover} sq ft/gal)`]), 'smooth'))}
+${field('Doors (total)', numIn('doors', 1, '1'))}
+${field('Windows (total)', numIn('windows', 1, '1'))}
+</div>
+<label class="hgt-calc__check"><input type="checkbox" name="ceiling"> Paint the ceilings too</label>
+<label class="hgt-calc__check"><input type="checkbox" name="primer"> Prime first (new drywall, patches, stains, dark to light)</label>
+<label class="hgt-calc__check"><input type="checkbox" name="trim" checked> Trim paint (doors, casing, baseboard)</label>
+${priceGrid('Prices (edit to match your store)', [['pGal', 'Wall paint per gallon', 40], ['pCeil', 'Ceiling paint per gallon', 30], ['pPrime', 'Primer per gallon', 25], ['pQt', 'Trim paint per quart', 18]])}`, embed);
+
 // The same formulas as finish.js, so page tables match the calculator.
+const paintGal = (L, W, H = 8, coats = 2, doors = 1, windows = 1, cover = PAINT.surfaces.smooth.cover) => Math.max(0, 2 * (L + W) * H - doors * PAINT.door - windows * PAINT.window) * coats / cover;
 const trimFeet = (L, W, doors = 1, waste = 0.1, doorW = 3) => Math.ceil((2 * (L + W) - doors * doorW) * (1 + waste) - 1e-9);
 const studCount = (walls, oc = 16, corners = 2, waste = 0.1) => {
   let base = 0, open = 0, plateLf = 0;
@@ -3150,6 +3176,26 @@ function batch7Pages() {
     ],
     sources: `Layout from standard platform framing: studs at the chosen spacing plus one, ${FRAMING.perOpening} extra per opening (jack studs; kings take the place of layout studs) and ${FRAMING.perCorner} per corner or intersection, ${FRAMING.plates} plates per wall. Headers, cripples and blocking vary by design and are covered by the waste allowance. Load-bearing walls and headers must follow the IRC or your local code (<a href="${IRC_FLOOR_URL.replace('chapter-5-floors', 'chapter-6-wall-construction')}" rel="nofollow">IRC chapter 6</a>).`,
   }));
+  const g12 = paintGal(12, 12), up = PAINT_UPDATED;
+  pages.push(toolPage({
+    path: '/paint-calculator/', name: 'Paint Calculator', script: '/assets/finish.js', embedId: 'paint', updated: up,
+    title: 'Paint Calculator: How Much Paint Do I Need for a Room?',
+    description: 'Free interior paint calculator: gallons of wall paint, ceiling paint, primer and trim paint for one or more rooms, minus doors and windows, with 5-gallon pails and cost.',
+    h1: 'Paint Calculator', lede: 'Add each room, set the wall height and coats, and get the gallons of wall paint to buy, plus ceiling paint, primer and trim paint if you need them. Doors and windows are subtracted.',
+    answer: `<strong>Gallons = (room perimeter × wall height − doors and windows) × coats ÷ 400 sq ft per gallon.</strong> A 12 × 12 ft room with 8 ft walls, one door and one window has 348 sq ft of wall, so two coats take ${g12.toFixed(1)} gallons: <strong>buy 2 gallons</strong>. Add about 1 gallon for the ceiling and a quart of trim paint.`,
+    card: paintCard(),
+    sections: `<h2>Paint for common rooms (8 ft walls, 1 door, 1 window, 2 coats)</h2>${table(['Room', 'Wall area', 'Gallons needed', 'Buy', 'Ceiling (2 coats)'], [[10, 10], [10, 12], [12, 12], [12, 14], [14, 16], [16, 20], [20, 24]].map(([l, w]) => { const g = paintGal(l, w); return [`${l} × ${w} ft`, `${fmtInt(2 * (l + w) * 8 - 36)} sq ft`, g.toFixed(1), `${Math.ceil(g - 1e-9)} gal`, `${Math.ceil(l * w * 2 / PAINT.ceilCover - 1e-9)} gal`]; }))}
+<h2>Coverage per gallon by surface</h2>${table(['Surface', 'Sq ft per gallon (1 coat)', 'Notes'], [['Smooth, previously painted drywall', '350–400', 'Use 400 for a same-color refresh'], ['Textured, knockdown or popcorn', '250–300', 'Texture adds surface area and soaks up paint'], ['New drywall (primer)', '250–300', 'Prime first so the topcoat dries evenly'], ['Bare plaster, brick or block', '200–250', 'Porous surfaces drink the first coat']])}
+<p class="hgt-read">Paint-and-primer-in-one products cover a color change in fewer coats on sound, painted walls, but they do not replace a real primer on bare drywall, patches or stains.</p>`,
+    faqs: [
+      ['How much paint do I need for a 12 × 12 room?', `About ${g12.toFixed(1)} gallons for two coats on 8 ft walls with one door and one window, so buy 2 gallons. Add about 1 gallon of ceiling paint for two coats on a 144 sq ft ceiling.`],
+      ['How many square feet does a gallon of paint cover?', 'About 350–400 sq ft per coat on smooth, previously painted walls, and 250–300 sq ft on textured walls or new drywall. The can label gives the figure for that paint.'],
+      ['Do I need two coats of paint?', 'Usually yes. Two coats give even color and sheen, hide roller marks and last longer. One coat can work when you repaint the same color on clean walls; a big color change may need a primer or a third coat.'],
+      ['How do you calculate paint for a room?', 'Add the length of all walls, multiply by the wall height, subtract about 21 sq ft per door and 15 sq ft per window, multiply by the number of coats and divide by the coverage per gallon. Round up to whole gallons.'],
+      ['Should I buy a 5 gallon bucket?', 'Once you need 4 gallons or more of one color, a 5 gallon pail usually costs less than four singles and keeps the color the same on every wall. The calculator switches to pails at that point.'],
+    ],
+    sources: `Coverage reflects typical interior paint label figures: ${PAINT.surfaces.smooth.cover} sq ft per gallon on smooth walls, ${PAINT.surfaces.textured.cover} on texture, ${PAINT.surfaces.porous.cover} on porous masonry, ${PAINT.primerCover} for primer and ${PAINT.ceilCover} for ceiling paint. Openings use typical sizes: doors ${PAINT.door} sq ft (3 × 7 ft), windows ${PAINT.window} sq ft. Trim estimated at ${Math.round(PAINT.trimShare * 100)}% of the wall paint. Your paint's label takes priority.`,
+  }));
   return pages;
 }
 
@@ -3161,7 +3207,7 @@ const PIN_BOARDS = [
   { id: 'patio-gravel', name: 'Patio, Paver & Gravel Projects', desc: 'How much gravel, pavers, base and retaining wall block to buy for patios, paths and driveways, with free calculators.', tools: ['/gravel-calculator/', '/pea-gravel-calculator/', '/driveway-gravel-calculator/', '/paver-calculator/', '/paver-base-calculator/', '/retaining-wall-calculator/', '/cubic-yard-calculator/', '/cubic-yards-to-tons-calculator/', '/sand-calculator/', '/polymeric-sand-calculator/'] },
   { id: 'pool-care', name: 'Pool Care Calculators', desc: 'Pool volume, salt and shock doses made simple, with free calculators and charts for every pool size.', tools: ['/pool-volume-calculator/', '/pool-salt-calculator/', '/pool-shock-calculator/'] },
   { id: 'diy-building', name: 'DIY Deck, Fence & Stair Building', desc: 'Material lists and span charts for decks, fences, stairs, roofs and block walls: free calculators, charts and code tips for DIY builders.', tools: ['/stud-calculator/', '/deck-joist-span-calculator/', '/floor-joist-span-calculator/', '/rafter-span-calculator/', '/roof-pitch-calculator/', '/roofing-calculator/', '/shingle-calculator/', '/deck-calculator/', '/fence-calculator/', '/fence-post-concrete-calculator/', '/stair-calculator/', '/stair-stringer-calculator/', '/concrete-block-calculator/', '/board-foot-calculator/', '/log-board-foot-calculator/', '/concrete-calculator/', '/concrete-slab-calculator/', '/concrete-bag-calculator/', '/deck-stain-calculator/', '/fence-stain-calculator/'] },
-  { id: 'diy-interior', name: 'DIY Tile & Drywall Projects', desc: 'How much tile, grout, thinset, drywall and paint to buy, room square footage, and AC and mini split sizing, with free calculators.', tools: ['/tile-calculator/', '/shower-tile-calculator/', '/drywall-calculator/', '/square-footage-calculator/', '/countertop-square-footage-calculator/', '/btu-calculator/', '/mini-split-size-calculator/', '/exterior-paint-calculator/', '/wallpaper-calculator/', '/carpet-calculator/', '/siding-calculator/', '/brick-calculator/', '/baseboard-calculator/'] },
+  { id: 'diy-interior', name: 'DIY Tile & Drywall Projects', desc: 'How much tile, grout, thinset, drywall and paint to buy, room square footage, and AC and mini split sizing, with free calculators.', tools: ['/tile-calculator/', '/shower-tile-calculator/', '/drywall-calculator/', '/square-footage-calculator/', '/countertop-square-footage-calculator/', '/btu-calculator/', '/mini-split-size-calculator/', '/exterior-paint-calculator/', '/wallpaper-calculator/', '/carpet-calculator/', '/siding-calculator/', '/brick-calculator/', '/baseboard-calculator/', '/paint-calculator/'] },
 ];
 // Each pin: a question people search on Pinterest, a small chart from the same formulas as the page, and a description.
 function pinData() {
@@ -3221,6 +3267,7 @@ function pinData() {
     '/brick-calculator/': ['How many bricks per square foot?', ['Brick', 'Per sq ft', 'Per 100 sq ft'], ['modular', 'queen', 'king', 'utility'].map((k) => [BRICK.bricks[k].name.replace(/ \(.*$/, ''), brickPer(BRICK.bricks[k]).toFixed(2), fmtInt(Math.round(brickPer(BRICK.bricks[k]) * 100))])],
     '/wallpaper-calculator/': ['How many rolls of wallpaper?', ['Room', '8 ft walls', '9 ft, 27 in repeat'], [[10, 10], [10, 12], [12, 12], [12, 14], [14, 16]].map(([a, b]) => [`${a} × ${b} ft`, String(wallpaperRolls(2 * (a + b), 8, WALLPAPER.rolls.double)), String(wallpaperRolls(2 * (a + b), 9, WALLPAPER.rolls.double, 27))])],
     '/carpet-calculator/': ['How much carpet do I need?', ['Room', 'Sq ft', 'Order (sq yd)'], [[10, 10], [12, 12], [12, 14], [14, 16], [15, 20]].map(([a, b]) => [`${a} × ${b} ft`, String(a * b), carpetSqyd(b, a).toFixed(1)])],
+    '/paint-calculator/': ['How much paint for a room?', ['Room (8 ft walls)', 'Gallons, 2 coats'], [[10, 10], [12, 12], [12, 14], [14, 16], [16, 20]].map(([l, w]) => [`${l} × ${w} ft`, String(Math.ceil(paintGal(l, w) - 1e-9))])],
     '/baseboard-calculator/': ['How much baseboard do I need?', ['Room', 'Linear ft', '16 ft pieces'], [[10, 10], [12, 12], [12, 14], [14, 16], [16, 20]].map(([l, w]) => { const f = trimFeet(l, w); return [`${l} × ${w} ft`, String(f), String(Math.ceil(f / 16 - 1e-9))]; })],
     '/stud-calculator/': ['How many studs for a wall?', ['Wall', '16 in o.c.', '24 in o.c.'], [8, 10, 12, 16, 20].map((L) => [`${L} ft`, String(studCount([[L, 0]], 16, 0, 0).base), String(studCount([[L, 0]], 24, 0, 0).base)])],
     '/drywall-calculator/': ['How many sheets of drywall?', ['Room', '4×8 sheets', '4×12'], [[10, 10], [12, 12], [12, 14], [14, 16]].map(([l, w]) => [`${l} × ${w} ft`, String(drywallRow(l, w).sheets), String(drywallRow(l, w, 8, 48).sheets)])],
@@ -3229,7 +3276,7 @@ function pinData() {
   return PIN_BOARDS.flatMap((b) => b.tools.map((path) => {
     const t = tools.find((x) => x[2] === path);
     const [q, head, rows] = P[path];
-    const updated = BATCH7_TOOLS.some((x) => x[2] === path) ? B7_UPDATED : BATCH6_TOOLS.some((x) => x[2] === path) ? B6_UPDATED : [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
+    const updated = path === '/paint-calculator/' ? PAINT_UPDATED : BATCH7_TOOLS.some((x) => x[2] === path) ? B7_UPDATED : BATCH6_TOOLS.some((x) => x[2] === path) ? B6_UPDATED : [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
     return { slug: path.replace(/\//g, ''), path, board: b.id, icon: t[0], name: t[1], text: t[3], q, head, rows, updated };
   }));
 }
