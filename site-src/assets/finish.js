@@ -1,4 +1,4 @@
-/* Baseboard/trim and stud calculators: homegardenlot.com
+/* Baseboard/trim, stud and interior paint calculators: homegardenlot.com
    Trim types and framing rules arrive in data-config from the page build. */
 (function () {
   'use strict';
@@ -26,7 +26,23 @@
   var KINDS = {
     trim: { dims: ['Length (ft)', 'Width (ft)'], label: 'Room', step: ['0.5', '0.5'] },
     studs: { dims: ['Length (ft)', 'Doors + windows'], label: 'Wall', step: ['0.5', '1'], optional: [1] },
+    paint: { dims: ['Length (ft)', 'Width (ft)'], label: 'Room', step: ['0.5', '0.5'] },
   };
+  // Whole 5-gallon pails plus single gallons, preferring a pail once 4+ gallons would be left over.
+  function cans(gal) {
+    var g = Math.ceil(gal - 1e-9), pails = Math.floor(g / 5), rest = g - pails * 5;
+    if (rest >= 4) { pails++; rest = 0; }
+    return { pails: pails, gallons: rest, total: pails * 5 + rest };
+  }
+  // Gallons to buy, with a quart in place of a whole gallon when only a little is left over.
+  function buyText(gal) {
+    var whole = Math.floor(gal + 1e-9), rem = gal - whole;
+    if (rem > 1e-9 && rem <= 0.25 && whole > 0 && whole < 5) return { text: whole + ' gal + 1 qt', cost: whole + 0.35 };
+    var c = cans(gal), parts = [];
+    if (c.pails) parts.push(c.pails + ' × 5 gal');
+    if (c.gallons) parts.push(c.gallons + ' gal');
+    return { text: parts.join(' + ') || '0', cost: c.total };
+  }
 
   function setup(root, cfg) {
     var kind = root.getAttribute('data-hgt-fin'), K = KINDS[kind];
@@ -89,6 +105,42 @@
         math.push('<li>Openings and corners: ' + open + ' × ' + cfg.perOpening + ' + ' + corners + ' × ' + cfg.perCorner + ' = ' + (open * cfg.perOpening + corners * cfg.perCorner) + ' extra studs. Total ' + raw + ' × ' + (1 + w2).toFixed(2) + ' = ' + studs + '.</li>');
         math.push('<li>Plates: ' + fmt(plateLf) + ' ft × ' + (1 + w2).toFixed(2) + ' ÷ ' + pl + ' ft = ' + plates + ' boards. Use pressure-treated lumber for a bottom plate on concrete.</li>');
         ev.studs = studs;
+      }
+
+      if (kind === 'paint') {
+        var hgt = num(f('height').value), coats = num(f('coats').value) || 1, sf = cfg.surfaces[f('surface').value];
+        var nd = num(f('doors').value), nw = num(f('windows').value);
+        var gross = list.reduce(function (a, r) { return a + 2 * (r[0] + r[1]) * hgt; }, 0);
+        var floor = list.reduce(function (a, r) { return a + r[0] * r[1]; }, 0);
+        var openA = nd * cfg.door + nw * cfg.window, wall = Math.max(0, gross - openA);
+        var wGal = wall * coats / sf.cover, wBuy = buyText(wGal);
+        cost = wBuy.cost * num(f('pGal').value);
+        html += '<h2 class="hgt-frost__head">You need about ' + fmt(wGal, 1) + ' gallons of wall paint: buy ' + wBuy.text + '</h2>';
+        s += stat('hgt-stat--frost', 'Wall paint', wBuy.text, fmt(wGal, 1) + ' gal for ' + coats + ' coat' + (coats > 1 ? 's' : ''));
+        s += stat('', 'Wall area', fmt(wall) + ' sq ft', fmt(gross) + ' − ' + fmt(openA) + ' sq ft doors/windows');
+        math.push('<li>Walls: ' + list.map(function (r) { return '2 × (' + r[0] + ' + ' + r[1] + ') × ' + hgt; }).join(' + ') + ' = ' + fmt(gross) + ' sq ft.</li>');
+        math.push('<li>Openings: ' + nd + ' × ' + cfg.door + ' + ' + nw + ' × ' + cfg.window + ' = ' + fmt(openA) + ' sq ft, leaving ' + fmt(wall) + ' sq ft.</li>');
+        math.push('<li>' + fmt(wall) + ' sq ft × ' + coats + ' coats ÷ ' + sf.cover + ' sq ft per gallon = ' + fmt(wGal, 2) + ' gal.</li>');
+        if (f('ceiling').checked) {
+          var cGal = floor * coats / cfg.ceilCover, cBuy = buyText(cGal);
+          cost += cBuy.cost * num(f('pCeil').value);
+          s += stat('', 'Ceiling paint', cBuy.text, fmt(floor) + ' sq ft · ' + fmt(cGal, 1) + ' gal');
+          math.push('<li>Ceiling: ' + fmt(floor) + ' sq ft × ' + coats + ' ÷ ' + cfg.ceilCover + ' = ' + fmt(cGal, 2) + ' gal of flat ceiling paint.</li>');
+        }
+        if (f('primer').checked) {
+          var pA = wall + (f('ceiling').checked ? floor : 0), pGal = pA / cfg.primerCover, pBuy = buyText(pGal);
+          cost += pBuy.cost * num(f('pPrime').value);
+          s += stat('', 'Primer', pBuy.text, '1 coat · ' + fmt(pGal, 1) + ' gal');
+          math.push('<li>Primer: ' + fmt(pA) + ' sq ft ÷ ' + cfg.primerCover + ' = ' + fmt(pGal, 2) + ' gal, one coat.</li>');
+        }
+        if (f('trim').checked) {
+          var tq = Math.max(1, Math.ceil(wGal * cfg.trimShare * 4 - 1e-9));
+          cost += tq * num(f('pQt').value);
+          s += stat('', 'Trim paint', tq >= 4 ? fmt(Math.ceil(tq / 4 - 1e-9)) + ' gal' : tq + ' qt', 'Semi-gloss for doors, casing, baseboard');
+          math.push('<li>Trim: about ' + Math.round(cfg.trimShare * 100) + '% of the wall paint = ' + tq + ' quart' + (tq > 1 ? 's' : '') + '.</li>');
+        }
+        if (cost) s += stat('hgt-stat--frost', 'Estimated cost', money(cost), 'Edit prices below');
+        ev.gallons = Math.ceil(wGal - 1e-9);
       }
 
       html += '<div class="hgt-frost__stats">' + s + '</div>';
