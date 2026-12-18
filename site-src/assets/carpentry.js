@@ -1,4 +1,4 @@
-/* Fence, post-hole concrete and deck calculators: tools.homegardenlot.com
+/* Fence, fence cost, post-hole concrete and deck calculators: tools.homegardenlot.com
    Sizes, spacings and bag yields arrive in data-config from the page build. */
 (function () {
   'use strict';
@@ -37,6 +37,10 @@
     var embed = root.hasAttribute('data-embed');
     var KEYS = Array.prototype.map.call(form.elements, function (e) { return e.name; }).filter(Boolean);
 
+    if (kind === 'cost') form.elements.mat.addEventListener('change', function () {
+      var m = cfg.materials[form.elements.mat.value];
+      form.elements.lo.value = m.ft[0]; form.elements.hi.value = m.ft[1]; form.elements.height.value = m.baseH;
+    });
     function calc() {
       var html = '', s = '', math = [], cost = 0, ev = { calc: kind };
 
@@ -119,6 +123,25 @@
         ev.boards = boards;
       }
 
+
+      if (kind === 'cost') {
+        var m = cfg.materials[f('mat').value], Lc = num(f('len').value), Hc = num(f('height').value);
+        var adj = 1 + cfg.perFoot * (Hc - m.baseH), lo = num(f('lo').value) * adj, hi = num(f('hi').value) * adj;
+        var g = num(f('gates').value), rm = f('remove').checked, slope = f('slope').checked ? 1 + cfg.slope : 1;
+        var gLo = g * m.gate[0], gHi = g * m.gate[1], rLo = rm ? Lc * cfg.removal[0] : 0, rHi = rm ? Lc * cfg.removal[1] : 0;
+        var tLo = Lc * lo * slope + gLo + rLo, tHi = Lc * hi * slope + gHi + rHi;
+        html += '<h2 class="hgt-frost__head">About ' + money(tLo) + ' to ' + money(tHi) + ' installed</h2>';
+        s += stat('hgt-stat--frost', 'Typical installed cost', money((tLo + tHi) / 2), 'Midpoint of ' + money(tLo) + '–' + money(tHi));
+        s += stat('', 'Per linear foot', '$' + fmt(lo * slope) + '–$' + fmt(hi * slope), m.name + ', ' + Hc + ' ft tall');
+        if (g) s += stat('', 'Gates', money(gLo) + '–' + money(gHi), g + ' × ' + money(m.gate[0]) + '–' + money(m.gate[1]));
+        if (rm) s += stat('', 'Old fence removal', money(rLo) + '–' + money(rHi), '$' + cfg.removal[0] + '–$' + cfg.removal[1] + ' per ft');
+        math.push('<li>' + m.name + ': $' + fmt(num(f('lo').value)) + '–$' + fmt(num(f('hi').value)) + ' per ft installed at ' + m.baseH + ' ft tall' + (Hc !== m.baseH ? '; × ' + adj.toFixed(2) + ' for ' + Hc + ' ft (' + Math.round(cfg.perFoot * 100) + '% per foot of height)' : '') + '.</li>');
+        math.push('<li>' + fmt(Lc) + ' ft × $' + fmt(lo, 2) + '–$' + fmt(hi, 2) + (slope > 1 ? ' × ' + slope.toFixed(2) + ' for slope or rocky ground' : '') + ' = ' + money(Lc * lo * slope) + '–' + money(Lc * hi * slope) + '.</li>');
+        if (g) math.push('<li>Gates: ' + g + ' × ' + money(m.gate[0]) + '–' + money(m.gate[1]) + '.</li>');
+        if (rm) math.push('<li>Removal: ' + fmt(Lc) + ' ft × $' + cfg.removal[0] + '–$' + cfg.removal[1] + '.</li>');
+        math.push('<li>Building it yourself usually saves the labor share. Price the exact materials list in the <a href="/fence-calculator/">fence calculator</a>.</li>');
+        ev.low = Math.round(tLo); ev.high = Math.round(tHi);
+      }
       html += '<div class="hgt-frost__stats">' + s + '</div>';
       html += '<details class="hgt-calc__math"' + (embed ? '' : ' open') + '><summary>Show the math</summary><ul>' + math.join('') + '</ul></details>';
       if (!embed) html += '<div class="hgt-frost__actions"><button class="hgt-btn" type="button" data-print>Print shopping list</button><button class="hgt-btn hgt-btn--ghost" type="button" data-share>Copy link to this result</button></div>';
