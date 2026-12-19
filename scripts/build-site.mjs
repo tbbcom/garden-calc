@@ -1112,7 +1112,7 @@ const FAMILY = {
   '/topsoil-calculator/': 'lawn', '/fertilizer-calculator/': 'lawn', '/sand-calculator/': 'ground', '/polymeric-sand-calculator/': 'ground',
   '/deck-calculator/': 'stairs', '/fence-calculator/': 'fence', '/fence-post-concrete-calculator/': 'fence', '/tile-calculator/': 'interior', '/shower-tile-calculator/': 'interior', '/drywall-calculator/': 'interior',
   '/siding-calculator/': 'roof', '/brick-calculator/': 'masonry', '/wallpaper-calculator/': 'interior', '/carpet-calculator/': 'interior',
-  '/baseboard-calculator/': 'interior', '/stud-calculator/': 'stairs', '/paint-calculator/': 'interior',
+  '/baseboard-calculator/': 'interior', '/stud-calculator/': 'stairs', '/paint-calculator/': 'interior', '/fence-cost-calculator/': 'fence',
 };
 const NEAR = { roof: ['stairs', 'interior'], hvac: ['interior'], fence: ['stairs', 'ground'], interior: ['stairs', 'masonry'], stairs: ['roof', 'fence', 'masonry', 'ground'], ground: ['masonry', 'lawn'], pool: ['lawn', 'ground'], lawn: ['climate', 'ground'], masonry: ['ground', 'stairs'], climate: ['lawn'] };
 const rank = (path) => (t) => { const a = FAMILY[path], b = FAMILY[t[2]]; return a === b ? 0 : (NEAR[a] || []).indexOf(b) >= 0 ? 1 + (NEAR[a] || []).indexOf(b) : 9; };
@@ -1251,6 +1251,7 @@ const EMBEDS = [
   { id: 'brick', name: 'Brick calculator', tool: '/brick-calculator/', height: 900, card: () => brickCard(true), script: '/assets/home.js' },
   { id: 'wallpaper', name: 'Wallpaper calculator', tool: '/wallpaper-calculator/', height: 950, card: () => wallpaperCard(true), script: '/assets/home.js' },
   { id: 'baseboard', name: 'Baseboard and trim calculator', tool: '/baseboard-calculator/', height: 860, card: () => trimCard(true), script: '/assets/finish.js' },
+  { id: 'fence-cost', name: 'Fence cost calculator', tool: '/fence-cost-calculator/', height: 820, card: () => fenceCostCard(true), script: '/assets/carpentry.js' },
   { id: 'paint', name: 'Paint calculator', tool: '/paint-calculator/', height: 940, card: () => paintCard(true), script: '/assets/finish.js' },
   { id: 'studs', name: 'Stud calculator', tool: '/stud-calculator/', height: 860, card: () => studCard(true), script: '/assets/finish.js' },
   { id: 'carpet', name: 'Carpet calculator', tool: '/carpet-calculator/', height: 950, card: () => carpetCard(true), script: '/assets/home.js' },
@@ -3079,7 +3080,23 @@ const BATCH7_TOOLS = [
   ['📏', 'Baseboard & Trim Calculator', '/baseboard-calculator/', 'Linear feet and pieces of baseboard, shoe, crown or chair rail, plus nails.'],
   ['🪚', 'Stud Calculator', '/stud-calculator/', 'Studs, plates and lumber cost to frame a wall at 12, 16 or 24 in on center.'],
   ['🖌️', 'Paint Calculator', '/paint-calculator/', 'Gallons of interior wall, ceiling and trim paint plus primer for any rooms.'],
+  ['💲', 'Fence Cost Calculator', '/fence-cost-calculator/', 'Installed cost range for wood, vinyl, chain link, aluminum or composite fence, with gates.'],
 ];
+const FENCE_COST_UPDATED = '2026-12-19';
+// Installed $ per linear foot (materials + labor) at the material's usual height, from 2026 US cost guides (sources on the page).
+const FENCE_COST = {
+  materials: {
+    privacy: { name: 'Wood privacy', baseH: 6, ft: [25, 50], gate: [300, 700] },
+    picket: { name: 'Wood picket', baseH: 4, ft: [15, 35], gate: [200, 500] },
+    chain: { name: 'Chain link', baseH: 4, ft: [8, 30], gate: [150, 400] },
+    vinyl: { name: 'Vinyl privacy', baseH: 6, ft: [25, 60], gate: [350, 900] },
+    aluminum: { name: 'Aluminum ornamental', baseH: 4, ft: [20, 50], gate: [350, 900] },
+    composite: { name: 'Composite privacy', baseH: 6, ft: [30, 65], gate: [500, 1200] },
+  },
+  perFoot: 0.12, removal: [3, 6], slope: 0.15,
+};
+const fenceCost = (L, k, H, gates = 0) => { const m = FENCE_COST.materials[k], a = 1 + FENCE_COST.perFoot * ((H ?? m.baseH) - m.baseH); return [L * m.ft[0] * a + gates * m.gate[0], L * m.ft[1] * a + gates * m.gate[1]]; };
+const usd = (n) => `$${fmtInt(Math.round(n / 10) * 10)}`;
 const PAINT_UPDATED = '2026-12-18';
 // Interior coverage: typical label figures for one coat (350–400 sq ft/gal smooth, less on texture).
 const PAINT = {
@@ -3124,6 +3141,17 @@ ${field('Windows (total)', numIn('windows', 1, '1'))}
 <label class="hgt-calc__check"><input type="checkbox" name="primer"> Prime first (new drywall, patches, stains, dark to light)</label>
 <label class="hgt-calc__check"><input type="checkbox" name="trim" checked> Trim paint (doors, casing, baseboard)</label>
 ${priceGrid('Prices (edit to match your store)', [['pGal', 'Wall paint per gallon', 40], ['pCeil', 'Ceiling paint per gallon', 30], ['pPrime', 'Primer per gallon', 25], ['pQt', 'Trim paint per quart', 18]])}`, embed);
+
+const fenceCostCard = (embed = false) => calcShell('data-hgt-carp="cost"', FENCE_COST, `<div class="hgt-calc__grid">
+${field('Fence length (ft)', numIn('len', 150, '1'))}
+${field('Fence type', selectIn('mat', Object.entries(FENCE_COST.materials).map(([k, v]) => [k, v.name]), 'privacy'))}
+${field('Height (ft)', selectIn('height', [3, 4, 5, 6, 7, 8].map((h) => [h, `${h} ft`]), 6))}
+${field('Gates', numIn('gates', 1, '1'))}
+${field('Low price per ft installed ($)', numIn('lo', FENCE_COST.materials.privacy.ft[0], '1'))}
+${field('High price per ft installed ($)', numIn('hi', FENCE_COST.materials.privacy.ft[1], '1'))}
+</div>
+<label class="hgt-calc__check"><input type="checkbox" name="remove"> Remove and haul away an old fence</label>
+<label class="hgt-calc__check"><input type="checkbox" name="slope"> Sloped, rocky or hard-to-dig ground</label>`, embed);
 
 // The same formulas as finish.js, so page tables match the calculator.
 const paintGal = (L, W, H = 8, coats = 2, doors = 1, windows = 1, cover = PAINT.surfaces.smooth.cover) => Math.max(0, 2 * (L + W) * H - doors * PAINT.door - windows * PAINT.window) * coats / cover;
@@ -3196,6 +3224,27 @@ function batch7Pages() {
     ],
     sources: `Coverage reflects typical interior paint label figures: ${PAINT.surfaces.smooth.cover} sq ft per gallon on smooth walls, ${PAINT.surfaces.textured.cover} on texture, ${PAINT.surfaces.porous.cover} on porous masonry, ${PAINT.primerCover} for primer and ${PAINT.ceilCover} for ceiling paint. Openings use typical sizes: doors ${PAINT.door} sq ft (3 × 7 ft), windows ${PAINT.window} sq ft. Trim estimated at ${Math.round(PAINT.trimShare * 100)}% of the wall paint. Your paint's label takes priority.`,
   }));
+  const fc = fenceCost(150, 'privacy', 6, 1), fm = FENCE_COST.materials;
+  pages.push(toolPage({
+    path: '/fence-cost-calculator/', name: 'Fence Cost Calculator', script: '/assets/carpentry.js', embedId: 'fence-cost', updated: FENCE_COST_UPDATED,
+    title: 'Fence Cost Calculator: Price to Install a Fence (2026)',
+    description: 'Free fence cost calculator: installed price range for wood privacy, picket, vinyl, chain link, aluminum or composite fence by length and height, with gates and removal.',
+    h1: 'Fence Cost Calculator', lede: 'Enter your fence length, type and height to see a typical installed price range, with gates, old-fence removal and difficult ground. Change the price per foot to match a local quote.',
+    answer: `<strong>Fence cost = length × installed price per foot + gates.</strong> A typical wood privacy fence costs <strong>$${fm.privacy.ft[0]}–$${fm.privacy.ft[1]} per linear foot installed</strong>, so 150 ft with one gate runs about <strong>${usd(fc[0])}–${usd(fc[1])}</strong>. Chain link is the cheapest (about $${fm.chain.ft[0]}–$${fm.chain.ft[1]} per ft); vinyl, aluminum and composite cost more.`,
+    card: fenceCostCard(),
+    sections: `<h2>Fence cost by type (installed, US 2026)</h2>${table(['Fence type', 'Usual height', 'Per linear foot', '100 ft', '150 ft', '200 ft'], Object.entries(fm).map(([k, m]) => [m.name, `${m.baseH} ft`, `$${m.ft[0]}–$${m.ft[1]}`, ...[100, 150, 200].map((L) => { const c = fenceCost(L, k); return `${usd(c[0])}–${usd(c[1])}`; })]))}
+<p class="hgt-read">Ranges are for the fence only (no gates), at the usual height for that type. Prices vary a lot by region, labor rates, terrain and material grade, so treat them as a budget check and get two or three local quotes.</p>
+<h2>What changes the price</h2>
+<ul class="hgt-read"><li><strong>Height:</strong> taller fences use longer posts and more boards; the calculator adds about ${Math.round(FENCE_COST.perFoot * 100)}% per foot of height above the usual height.</li><li><strong>Gates:</strong> a walk gate adds roughly $${fm.chain.gate[0]}–$${fm.composite.gate[1]} depending on the material; double drive gates cost more.</li><li><strong>Ground:</strong> slopes, rock and roots slow digging; we add ${Math.round(FENCE_COST.slope * 100)}%.</li><li><strong>Old fence removal:</strong> about $${FENCE_COST.removal[0]}–$${FENCE_COST.removal[1]} per foot, including haul-away.</li><li><strong>DIY:</strong> doing it yourself saves the labor. List the exact posts, rails, pickets and concrete with the <a href="/fence-calculator/">fence calculator</a>.</li></ul>`,
+    faqs: [
+      ['How much does a 150 ft privacy fence cost?', `About ${usd(fc[0])}–${usd(fc[1])} for a 6 ft wood privacy fence with one gate, installed. Vinyl costs about ${usd(fenceCost(150, 'vinyl', 6, 1)[0])}–${usd(fenceCost(150, 'vinyl', 6, 1)[1])}.`],
+      ['What is the cheapest fence to install?', `Chain link, at about $${fm.chain.ft[0]}–$${fm.chain.ft[1]} per linear foot installed for a 4 ft fence. A wood picket fence is the cheapest wood option.`],
+      ['How much does a fence cost per foot?', `Most residential fences cost $${fm.chain.ft[0]}–$${fm.composite.ft[1]} per linear foot installed: chain link at the low end, wood and vinyl in the middle, aluminum and composite at the top.`],
+      ['Is vinyl fence more expensive than wood?', `Usually yes: about $${fm.vinyl.ft[0]}–$${fm.vinyl.ft[1]} per foot installed versus $${fm.privacy.ft[0]}–$${fm.privacy.ft[1]} for wood privacy. Vinyl needs no staining or sealing, which narrows the gap over the fence's life.`],
+      ['Do I need a permit to build a fence?', 'Many US towns require a permit or set height limits (often 6 ft in back yards and 3–4 ft in front), and HOAs may restrict materials. Check before you order, and call 811 to mark utilities before digging.'],
+    ],
+    sources: `Per-foot ranges summarize 2026 US installed-cost guides (<a href="https://www.homeguide.com/costs/fence-installation-cost" rel="nofollow">HomeGuide</a>, <a href="https://www.nerdwallet.com/article/mortgages/cost-to-install-a-fence" rel="nofollow">NerdWallet</a>, <a href="https://www.ergeon.com/blog/post/wood-fence-costs" rel="nofollow">Ergeon</a>), which differ by source and region. Gate, removal, height (+${Math.round(FENCE_COST.perFoot * 100)}% per ft) and ground (+${Math.round(FENCE_COST.slope * 100)}%) adjustments are our estimates. Every price is editable; your local quote takes priority.`,
+  }));
   return pages;
 }
 
@@ -3206,7 +3255,7 @@ const PIN_BOARDS = [
   { id: 'lawn-garden', name: 'Lawn & Garden Calculators', desc: 'Free calculators and charts for lawns and gardens: grass seed, sod, raised bed and potting soil, frost dates and hardiness zones by ZIP code.', tools: ['/topsoil-calculator/', '/fertilizer-calculator/', '/grass-seed-calculator/', '/sod-calculator/', '/raised-bed-soil-calculator/', '/potting-soil-calculator/', '/acreage-calculator/', '/square-feet-to-acres-calculator/', '/hardiness-zones/', '/frost-dates/'] },
   { id: 'patio-gravel', name: 'Patio, Paver & Gravel Projects', desc: 'How much gravel, pavers, base and retaining wall block to buy for patios, paths and driveways, with free calculators.', tools: ['/gravel-calculator/', '/pea-gravel-calculator/', '/driveway-gravel-calculator/', '/paver-calculator/', '/paver-base-calculator/', '/retaining-wall-calculator/', '/cubic-yard-calculator/', '/cubic-yards-to-tons-calculator/', '/sand-calculator/', '/polymeric-sand-calculator/'] },
   { id: 'pool-care', name: 'Pool Care Calculators', desc: 'Pool volume, salt and shock doses made simple, with free calculators and charts for every pool size.', tools: ['/pool-volume-calculator/', '/pool-salt-calculator/', '/pool-shock-calculator/'] },
-  { id: 'diy-building', name: 'DIY Deck, Fence & Stair Building', desc: 'Material lists and span charts for decks, fences, stairs, roofs and block walls: free calculators, charts and code tips for DIY builders.', tools: ['/stud-calculator/', '/deck-joist-span-calculator/', '/floor-joist-span-calculator/', '/rafter-span-calculator/', '/roof-pitch-calculator/', '/roofing-calculator/', '/shingle-calculator/', '/deck-calculator/', '/fence-calculator/', '/fence-post-concrete-calculator/', '/stair-calculator/', '/stair-stringer-calculator/', '/concrete-block-calculator/', '/board-foot-calculator/', '/log-board-foot-calculator/', '/concrete-calculator/', '/concrete-slab-calculator/', '/concrete-bag-calculator/', '/deck-stain-calculator/', '/fence-stain-calculator/'] },
+  { id: 'diy-building', name: 'DIY Deck, Fence & Stair Building', desc: 'Material lists and span charts for decks, fences, stairs, roofs and block walls: free calculators, charts and code tips for DIY builders.', tools: ['/stud-calculator/', '/deck-joist-span-calculator/', '/floor-joist-span-calculator/', '/rafter-span-calculator/', '/roof-pitch-calculator/', '/roofing-calculator/', '/shingle-calculator/', '/deck-calculator/', '/fence-calculator/', '/fence-cost-calculator/', '/fence-post-concrete-calculator/', '/stair-calculator/', '/stair-stringer-calculator/', '/concrete-block-calculator/', '/board-foot-calculator/', '/log-board-foot-calculator/', '/concrete-calculator/', '/concrete-slab-calculator/', '/concrete-bag-calculator/', '/deck-stain-calculator/', '/fence-stain-calculator/'] },
   { id: 'diy-interior', name: 'DIY Tile & Drywall Projects', desc: 'How much tile, grout, thinset, drywall and paint to buy, room square footage, and AC and mini split sizing, with free calculators.', tools: ['/tile-calculator/', '/shower-tile-calculator/', '/drywall-calculator/', '/square-footage-calculator/', '/countertop-square-footage-calculator/', '/btu-calculator/', '/mini-split-size-calculator/', '/exterior-paint-calculator/', '/wallpaper-calculator/', '/carpet-calculator/', '/siding-calculator/', '/brick-calculator/', '/baseboard-calculator/', '/paint-calculator/'] },
 ];
 // Each pin: a question people search on Pinterest, a small chart from the same formulas as the page, and a description.
@@ -3267,6 +3316,7 @@ function pinData() {
     '/brick-calculator/': ['How many bricks per square foot?', ['Brick', 'Per sq ft', 'Per 100 sq ft'], ['modular', 'queen', 'king', 'utility'].map((k) => [BRICK.bricks[k].name.replace(/ \(.*$/, ''), brickPer(BRICK.bricks[k]).toFixed(2), fmtInt(Math.round(brickPer(BRICK.bricks[k]) * 100))])],
     '/wallpaper-calculator/': ['How many rolls of wallpaper?', ['Room', '8 ft walls', '9 ft, 27 in repeat'], [[10, 10], [10, 12], [12, 12], [12, 14], [14, 16]].map(([a, b]) => [`${a} × ${b} ft`, String(wallpaperRolls(2 * (a + b), 8, WALLPAPER.rolls.double)), String(wallpaperRolls(2 * (a + b), 9, WALLPAPER.rolls.double, 27))])],
     '/carpet-calculator/': ['How much carpet do I need?', ['Room', 'Sq ft', 'Order (sq yd)'], [[10, 10], [12, 12], [12, 14], [14, 16], [15, 20]].map(([a, b]) => [`${a} × ${b} ft`, String(a * b), carpetSqyd(b, a).toFixed(1)])],
+    '/fence-cost-calculator/': ['How much does a fence cost?', ['150 ft fence', 'Installed'], ['privacy', 'vinyl', 'chain', 'aluminum'].map((k) => { const c = fenceCost(150, k); return [FENCE_COST.materials[k].name, `${usd(c[0])}–${usd(c[1])}`]; })],
     '/paint-calculator/': ['How much paint for a room?', ['Room (8 ft walls)', 'Gallons, 2 coats'], [[10, 10], [12, 12], [12, 14], [14, 16], [16, 20]].map(([l, w]) => [`${l} × ${w} ft`, String(Math.ceil(paintGal(l, w) - 1e-9))])],
     '/baseboard-calculator/': ['How much baseboard do I need?', ['Room', 'Linear ft', '16 ft pieces'], [[10, 10], [12, 12], [12, 14], [14, 16], [16, 20]].map(([l, w]) => { const f = trimFeet(l, w); return [`${l} × ${w} ft`, String(f), String(Math.ceil(f / 16 - 1e-9))]; })],
     '/stud-calculator/': ['How many studs for a wall?', ['Wall', '16 in o.c.', '24 in o.c.'], [8, 10, 12, 16, 20].map((L) => [`${L} ft`, String(studCount([[L, 0]], 16, 0, 0).base), String(studCount([[L, 0]], 24, 0, 0).base)])],
@@ -3276,7 +3326,7 @@ function pinData() {
   return PIN_BOARDS.flatMap((b) => b.tools.map((path) => {
     const t = tools.find((x) => x[2] === path);
     const [q, head, rows] = P[path];
-    const updated = path === '/paint-calculator/' ? PAINT_UPDATED : BATCH7_TOOLS.some((x) => x[2] === path) ? B7_UPDATED : BATCH6_TOOLS.some((x) => x[2] === path) ? B6_UPDATED : [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
+    const updated = path === '/paint-calculator/' ? PAINT_UPDATED : path === '/fence-cost-calculator/' ? FENCE_COST_UPDATED : BATCH7_TOOLS.some((x) => x[2] === path) ? B7_UPDATED : BATCH6_TOOLS.some((x) => x[2] === path) ? B6_UPDATED : [...BATCH5_TOOLS, ...BATCH5_VARIANTS].some((x) => x[2] === path) ? B5_UPDATED : TOOLS_UPDATED;
     return { slug: path.replace(/\//g, ''), path, board: b.id, icon: t[0], name: t[1], text: t[3], q, head, rows, updated };
   }));
 }
